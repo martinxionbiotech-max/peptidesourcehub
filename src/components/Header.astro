@@ -1,4 +1,6 @@
 ---
+import { LOCALE_LIST } from "../data/locales";
+
 const { currentPath = "/" } = Astro.props;
 const navLinks = [
   { href: "/products/", label: "Products" },
@@ -55,10 +57,13 @@ const navLinks = [
             );
           })}
 
-          <!-- Language placeholder -->
-          <span class="px-2 py-1.5 ml-1 text-gray-500 text-xs cursor-default select-none border border-white/10 rounded-md opacity-50" title="This site is currently English-only — no translated versions exist">
-            🌐 EN
-          </span>
+          <!-- Language switch -->
+          <div class="ml-1 flex items-center gap-0.5 rounded-md border border-white/10 px-1 py-1 text-xs" aria-label="Language">
+            <a href="/" class="rounded px-1.5 py-0.5 font-semibold text-accent" hreflang="en">EN</a>
+            {LOCALE_LIST.map((item) => (
+              <a href={`/${item.code}/`} class="rounded px-1.5 py-0.5 text-gray-400 hover:bg-white/10 hover:text-white" hreflang={item.htmlLang}>{item.code.toUpperCase()}</a>
+            ))}
+          </div>
 
           <!-- CTA button with pulse animation -->
           <a
@@ -117,9 +122,12 @@ const navLinks = [
         >
           Get Your Factory Quote <span class="ml-1">→</span>
         </a>
-        <span class="text-gray-500 text-xs text-center mt-2 cursor-default select-none">
-          🌐 English (more languages coming soon)
-        </span>
+        <div class="flex items-center justify-center gap-2 text-xs text-gray-400" aria-label="Language">
+          <a href="/" class="rounded px-2 py-1 font-semibold text-accent" hreflang="en">EN</a>
+          {LOCALE_LIST.map((item) => (
+            <a href={`/${item.code}/`} class="rounded px-2 py-1 hover:bg-white/10 hover:text-white" hreflang={item.htmlLang}>{item.code.toUpperCase()}</a>
+          ))}
+        </div>
       </div>
     </nav>
   </div>

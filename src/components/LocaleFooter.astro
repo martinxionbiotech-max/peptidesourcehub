@@ -1,0 +1,48 @@
+---
+import type { LocaleContent } from "../data/locales";
+import { LOCALE_LIST } from "../data/locales";
+
+interface Props {
+  content: LocaleContent;
+}
+const { content } = Astro.props;
+---
+
+<footer class="mt-20 bg-[#0a1628] text-gray-300">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-3">
+      <div class="md:col-span-2">
+        <a href={`/${content.code}/`} class="flex items-center gap-2.5 text-lg font-bold text-white">
+          <span class="relative flex h-9 w-9 items-center justify-center">
+            <span class="absolute inset-0 rotate-45 rounded-lg bg-[#c8f169]/20"></span>
+            <span class="relative text-xl text-[#c8f169]">◆</span>
+          </span>
+          Peptides Source Hub
+        </a>
+        <p class="mt-4 max-w-xl text-sm leading-relaxed text-gray-400">{content.footer.blurb}</p>
+        <p class="mt-3 max-w-xl text-xs leading-relaxed text-gray-500">{content.footer.note}</p>
+      </div>
+      <div>
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Links</h2>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a class="hover:text-[#c8f169]" href="/products/">{content.nav.products}</a></li>
+          <li><a class="hover:text-[#c8f169]" href="/quality-and-testing/">{content.nav.quality}</a></li>
+          <li><a class="hover:text-[#c8f169]" href="/contact/">{content.nav.contact}</a></li>
+          <li><a class="hover:text-[#c8f169]" href="/research-use-only/">Research Use Only</a></li>
+          <li><a class="hover:text-[#c8f169]" href="/terms/">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-gray-500">
+      <p>© {new Date().getFullYear()} Peptides Source Hub. {content.footer.note}</p>
+      <div class="flex items-center gap-2" aria-label="Language">
+        <a href="/" class="hover:text-white">EN</a>
+        {LOCALE_LIST.map((item) => (
+          <a href={`/${item.code}/`} class:list={["hover:text-white", item.code === content.code && "text-[#c8f169]"]} hreflang={item.htmlLang}>
+            {item.code.toUpperCase()}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</footer>

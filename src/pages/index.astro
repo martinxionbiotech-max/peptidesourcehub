@@ -55,12 +55,21 @@ const valueProps = [
 ];
 const faqJson = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the minimum order quantity?", "acceptedAnswer": {"@type": "Answer", "text": "Most catalog items have no minimum — order 1 kit to evaluate quality before committing to volume."}}, {"@type": "Question", "name": "Do you provide quality documentation?", "acceptedAnswer": {"@type": "Answer", "text": "Every order includes a COA. HPLC chromatograms and MS data available on request."}}, {"@type": "Question", "name": "How is international shipping handled?", "acceptedAnswer": {"@type": "Answer", "text": "FedEx, UPS, DHL, or TNT. Tracking within 3 business days. Buyer responsible for import duties."}}, {"@type": "Question", "name": "Are these for human use?", "acceptedAnswer": {"@type": "Answer", "text": "No. All products labeled FOR LABORATORY RESEARCH USE ONLY. Not for diagnostic or therapeutic use."}}]};
 const allJsonLd = [jsonLd, faqJson];
+const alternates = [
+  { hreflang: "en", href: "https://peptidesourcehub.net/" },
+  { hreflang: "de", href: "https://peptidesourcehub.net/de/" },
+  { hreflang: "fr", href: "https://peptidesourcehub.net/fr/" },
+  { hreflang: "it", href: "https://peptidesourcehub.net/it/" },
+  { hreflang: "es", href: "https://peptidesourcehub.net/es/" },
+  { hreflang: "x-default", href: "https://peptidesourcehub.net/" },
+];
 ---
 
 <PageLayout
   title="Peptides Wholesale & Competitive Price"
   description="China-based GMP peptide manufacturing since 2009: 58 research peptides and HGH kits in 10-vial wholesale packs, COA per batch, worldwide dispatch."
   jsonLd={allJsonLd}
+  alternates={alternates}
 >
 <RuoNotice />
 

@@ -1,6 +1,13 @@
 ---
 import "../styles/global.css";
-const { title, description, image, jsonLd } = Astro.props;
+const {
+  title,
+  description,
+  image,
+  jsonLd,
+  lang = 'en',
+  alternates = [],
+} = Astro.props;
 // 品牌后缀仅在总长不超过 60 字符时追加，避免 SERP 截断
 const SUFFIX = ' — Peptides Source Hub';
 const withSuffix = `${title}${SUFFIX}`;
@@ -9,7 +16,7 @@ const pageDesc = description || title;
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,6 +25,9 @@ const pageDesc = description || title;
   <title>{pageTitle}</title>
   <meta name="description" content={pageDesc} />
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
+  {alternates.map((alternate) => (
+    <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+  ))}
 
   <!-- Open Graph -->
   <meta property="og:title" content={pageTitle} />

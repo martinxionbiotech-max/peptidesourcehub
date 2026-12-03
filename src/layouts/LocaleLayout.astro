@@ -1,0 +1,30 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import LocaleHeader from "../components/LocaleHeader.astro";
+import LocaleFooter from "../components/LocaleFooter.astro";
+import type { LocaleContent } from "../data/locales";
+
+interface Props {
+  content: LocaleContent;
+  title: string;
+  description: string;
+  jsonLd?: Record<string, unknown>;
+}
+const { content, title, description, jsonLd } = Astro.props;
+const alternates = [
+  { hreflang: "en", href: "https://peptidesourcehub.net/" },
+  { hreflang: "de", href: "https://peptidesourcehub.net/de/" },
+  { hreflang: "fr", href: "https://peptidesourcehub.net/fr/" },
+  { hreflang: "it", href: "https://peptidesourcehub.net/it/" },
+  { hreflang: "es", href: "https://peptidesourcehub.net/es/" },
+  { hreflang: "x-default", href: "https://peptidesourcehub.net/" },
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} lang={content.htmlLang} alternates={alternates}>
+  <LocaleHeader content={content} />
+  <main id="main-content">
+    <slot />
+  </main>
+  <LocaleFooter content={content} />
+</BaseLayout>

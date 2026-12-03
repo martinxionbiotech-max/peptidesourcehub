@@ -1,0 +1,47 @@
+---
+import type { LocaleContent } from "../data/locales";
+import { LOCALE_LIST } from "../data/locales";
+
+interface Props {
+  content: LocaleContent;
+}
+const { content } = Astro.props;
+const path = `/${content.code}/`;
+---
+
+<header class="sticky top-0 z-50 border-b border-white/10 bg-[#0a1628]/95 text-white backdrop-blur-xl">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex min-h-[76px] flex-wrap items-center justify-between gap-3 py-2">
+      <a href={path} class="flex items-center gap-2.5 font-bold hover:opacity-90">
+        <span class="relative flex h-9 w-9 items-center justify-center">
+          <span class="absolute inset-0 rotate-45 rounded-lg bg-[#c8f169]/20"></span>
+          <span class="relative text-xl text-[#c8f169]">◆</span>
+        </span>
+        <span>Peptides Source Hub</span>
+      </a>
+
+      <nav class="order-3 flex w-full flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-300 md:order-2 md:w-auto" aria-label="Main navigation">
+        <a href="#categories" class="hover:text-white">{content.nav.products}</a>
+        <a href="#quality" class="hover:text-white">{content.nav.quality}</a>
+        <a href="#process" class="hover:text-white">{content.nav.about}</a>
+        <a href="/contact/" class="hover:text-white">{content.nav.contact}</a>
+      </nav>
+
+      <div class="order-2 flex items-center gap-3 md:order-3">
+        <div class="flex items-center gap-1 text-xs text-gray-400" aria-label="Language">
+          <a href="/" class="rounded px-1.5 py-1 hover:bg-white/10 hover:text-white">EN</a>
+          {LOCALE_LIST.map((item) => (
+            <a
+              href={`/${item.code}/`}
+              class:list={["rounded px-1.5 py-1 hover:bg-white/10 hover:text-white", item.code === content.code && "bg-white/10 text-[#c8f169]"]}
+              hreflang={item.htmlLang}
+            >{item.code.toUpperCase()}</a>
+          ))}
+        </div>
+        <a href="/contact/" class="rounded-lg bg-[#c8f169] px-3.5 py-2 text-sm font-semibold text-[#0a1628] hover:bg-[#d9ff8c]">
+          {content.hero.secondary}
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
