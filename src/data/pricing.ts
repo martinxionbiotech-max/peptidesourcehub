@@ -253,7 +253,7 @@ export const PEPTIDE_PRICES: Record<string, PriceRow[]> = {
 export const FALLBACK_BAND = { low: 24, high: 339 } as const;
 
 /** Google Product rich results: one catalog-wide offer band (user decision, 2026-11). */
-export const SCHEMA_PRICE_BAND = { low: 60, high: 180 } as const;
+export const SCHEMA_PRICE_BAND = { low: 30, high: 220 } as const;
 
 export interface PriceBand {
   low: number;
@@ -293,6 +293,14 @@ export function productOffers(url: string, _band: { low: number; high: number },
     // "Invalid price format"，必须输出字符串（整数不带小数位）。
     lowPrice: String(SCHEMA_PRICE_BAND.low),
     highPrice: String(SCHEMA_PRICE_BAND.high),
+    price: String(SCHEMA_PRICE_BAND.low),
+    priceSpecification: {
+      '@type': 'PriceSpecification',
+      price: String(SCHEMA_PRICE_BAND.low),
+      minPrice: String(SCHEMA_PRICE_BAND.low),
+      maxPrice: String(SCHEMA_PRICE_BAND.high),
+      priceCurrency: 'USD',
+    },
     ...(offerCount ? { offerCount } : {}),
     availability: 'https://schema.org/InStock',
     itemCondition: 'https://schema.org/NewCondition',

@@ -300,5 +300,11 @@
   "ctaText": "Ready to Source Semaglutide?",
   "ctaSubtitle": "Volume leader for metabolic portfolios. Tiered pricing up to 30% off. Custom annual contracts available.",
   "aminoAcids": "—",
-  "notFor": "This is a laboratory reagent, not a weight-loss product. If you are looking for something to take, or for dosing guidance, we are the wrong supplier — no human dose, cycle or administration advice is provided."
+  "notFor": "This is a laboratory reagent, not a weight-loss product. If you are looking for something to take, or for dosing guidance, we are the wrong supplier — no human dose, cycle or administration advice is provided.",
+  "researchContext": "Semaglutide is a GLP-1 (7-37) analogue. The Aib⁸ substitution and C18 fatty diacid linker are the two design features that distinguish it from native GLP-1 in comparative research.",
+  "researchNotes": [
+    "The sequence is 31 amino acids; Aib⁸ reduces recognition by DPP-4.",
+    "The C18 fatty diacid linker supports albumin binding and a longer circulation profile.",
+    "Molecular weight is approximately 4,113.6 Da; confirm the salt/form basis on the batch certificate."
+  ]
 }

@@ -225,5 +225,11 @@
   "ctaSubtitle": "Tiered discounts up to 30%. COA with every order. Combined BPC-157 + TB-500 ordering available.",
   "molecularFormula": "—",
   "aminoAcids": "—",
-  "notFor": "Not a treatment for an injury, a wound or post-surgical recovery. If that is what you need, see a clinician: this vial is a research reagent and we give no human-use guidance."
+  "notFor": "Not a treatment for an injury, a wound or post-surgical recovery. If that is what you need, see a clinician: this vial is a research reagent and we give no human-use guidance.",
+  "researchContext": "TB-500 is a synthetic fragment of thymosin beta-4 containing the actin-binding region. Research interest centres on cell migration, actin sequestration and extracellular-matrix remodelling.",
+  "researchNotes": [
+    "The parent protein is 43 amino acids; the product is a fragment, so a single “TB-500 MW” depends on the exact fragment length.",
+    "The actin-binding domain is the functional region most often discussed in the literature.",
+    "Store the lyophilized powder desiccated at 2–8°C; solution handling should follow the batch certificate."
+  ]
 }

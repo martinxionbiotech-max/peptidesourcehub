@@ -213,5 +213,11 @@
   "ctaSubtitle": "Triple agonism, batch-traceable, ≥99% purity. Contact Dr. Aaron Wang for pricing and availability.",
   "sequence": "—",
   "molecularFormula": "—",
-  "notFor": "This is a laboratory reagent, not a weight-loss product. If you are looking for something to take, or for dosing guidance, we are the wrong supplier — no human dose, cycle or administration advice is provided."
+  "notFor": "This is a laboratory reagent, not a weight-loss product. If you are looking for something to take, or for dosing guidance, we are the wrong supplier — no human dose, cycle or administration advice is provided.",
+  "researchContext": "Retatrutide is a single-chain 39-residue peptide designed for triple GIP/GLP-1/glucagon receptor agonism. The glucagon-receptor component is the main structural distinction from dual agonists.",
+  "researchNotes": [
+    "The sequence is 39 amino acids; a C20 fatty diacid linker contributes to albumin binding.",
+    "Triple-receptor design is the key comparative feature; assays should state which receptor pathway is measured.",
+    "Molecular weight is approximately 4,845.5 Da; confirm lot-specific mass and counter-ion content."
+  ]
 }

@@ -244,5 +244,11 @@
   "complianceText": "All products are manufactured for <strong>laboratory research purposes only</strong>. BPC-157 is labeled FOR LABORATORY RESEARCH USE ONLY. Not for human or veterinary use, diagnosis, treatment, prophylaxis or any clinical, cosmetic, dietary or household application. Not a dietary supplement, pharmaceutical ingredient, cosmetic ingredient or approved drug substance. Buyers are responsible for verifying the legal status of importation and possession in their destination country.",
   "ctaText": "Ready to Source BPC-157?",
   "ctaSubtitle": "Bulk pricing, tiered discounts up to 30%, COA with every order.",
-  "notFor": "Not a treatment for an injury, a wound or post-surgical recovery. If that is what you need, see a clinician: this vial is a research reagent and we give no human-use guidance."
+  "notFor": "Not a treatment for an injury, a wound or post-surgical recovery. If that is what you need, see a clinician: this vial is a research reagent and we give no human-use guidance.",
+  "researchContext": "BPC-157 is studied as a synthetic 15-residue fragment derived from a gastric protein. The research literature is organised around repair and gastric-protection models; this page treats those as research areas, not clinical claims.",
+  "researchNotes": [
+    "15-residue pentadecapeptide; the sequence contains no cysteine, so no internal disulfide bond is available.",
+    "Monoisotopic mass is approximately 1,418.7 Da; the certificate mass should match the stated tolerance.",
+    "Lyophilized powder is hygroscopic; keep it desiccated at 2–8°C and protect it from light."
+  ]
 }

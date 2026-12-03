@@ -207,5 +207,11 @@
   "ctaSubtitle": "Premium dual-agonist differentiation. Tiered pricing up to 30%. COA + MS + linker integrity with every bulk order.",
   "molecularFormula": "—",
   "aminoAcids": "—",
-  "notFor": "This is a laboratory reagent, not a weight-loss product. If you are looking for something to take, or for dosing guidance, we are the wrong supplier — no human dose, cycle or administration advice is provided."
+  "notFor": "This is a laboratory reagent, not a weight-loss product. If you are looking for something to take, or for dosing guidance, we are the wrong supplier — no human dose, cycle or administration advice is provided.",
+  "researchContext": "Tirzepatide is an imbalanced dual GIP/GLP-1 receptor agonist. Its GIP-receptor bias is the key distinction from selective GLP-1 agonists in comparative research.",
+  "researchNotes": [
+    "The sequence is 39 amino acids with Aib² and Aib¹³ substitutions.",
+    "A C20 fatty diacid linker and C-terminal amidation are part of the engineered structure.",
+    "Molecular weight is approximately 4,813.5 Da; the certificate should state the measured mass and salt form."
+  ]
 }
