@@ -5,27 +5,35 @@ import RuoNotice from "../../../components/RuoNotice.astro";
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Wholesale Metabolic Research Peptides — GLP-1 & Beyond",
-  "description": "Semaglutide, Tirzepatide, Retatrutide, Cagrilintide and AOD-9604 for metabolic research: ≥99% HPLC, 10-vial kits, batch COA and tiered bulk pricing.",
+  "name": "Metabolic Research Peptides — GLP-1, GIP, Glucagon and Amylin Sourcing",
+  "description": "Thirteen metabolic research SKUs compared by receptor target, kit configuration and batch documentation: GLP-1, GIP, glucagon, amylin and adjacent reagents.",
   "isPartOf": { "@type": "WebSite", "name": "Peptides Source Hub", "url": "https://peptidesourcehub.net" },
 };
 
 const products = [
-  ["Semaglutide","910463-68-2","4,113.6","GLP-1 receptor agonist — most researched incretin mimetic","5 mg × 10 vials","/products/semaglutide/"],
-  ["Tirzepatide","2023788-19-2","4,813.5","Dual GIP/GLP-1 receptor agonist","5 mg × 10 vials","/products/tirzepatide/"],
-  ["Retatrutide","2381089-83-2","4,731.5","Triple GIP/GLP-1/GCGR agonist — next-gen","5 mg × 10 vials","/products/retatrutide/"],
-  ["Cagrilintide","2489551-48-6","4,100.7","Long-acting amylin analogue","5 mg × 10 vials","/products/cagrilintide/"],
-  ["AOD-9604","221231-10-3","1,815.1","hGH fragment 177-191 — lipolytic","2 mg × 10 vials","/products/aod-9604/"],
-  ["5-Amino-1MQ", "42464-96-0", "286.1", "NNMT inhibitor — NAD+ / adipocyte research reagent", "5 mg × 10 vials", "/products/5-amino-1mq/"],
-  ["Adipotide", "859216-15-2", "2,557.2", "Prohibitin-targeting peptidomimetic (FTPP)", "5 mg × 10 vials", "/products/adipotide/"],
-  ["MOTS-c", "1627580-64-6", "2,174.6", "Mitochondrial-derived peptide — AMPK signalling", "10 mg × 10 vials", "/products/mots-c/"],
-  ["Mazdutide", "2259884-03-0", "4,476", "Oxyntomodulin analogue — dual GCGR/GLP-1 agonist", "10 mg × 10 vials", "/products/mazdutide/"],
-  ["Survodutide", "2805997-46-8", "4,232", "Dual GCGR/GLP-1 agonist — hepatic metabolism models", "10 mg × 10 vials", "/products/survodutide/"],,
-  ["Vitamin B12","68-19-9","1,355.4","Cobamide cofactor — one-carbon metabolism and methylation research","10 mL × 10 vials","/products/vitamin-b12/"],
-  ["Lipo-C","Multi-component blend","—","Lipotropic liquid vehicle — defined formulation for metabolic research","10 mL × 10 vials","/products/lipo-c/"],
-  ["Lipo-C with B12","Multi-component blend + B12","—","Lipotropic vehicle with cyanocobalamin component (photolabile)","10 mL × 10 vials","/products/lipo-c-with-b12/"]
+  ["Semaglutide","910463-68-2","4,113.6","GLP-1 receptor agonist — the standard single-receptor tool","5 mg × 10 vials","/products/semaglutide/"],
+  ["Tirzepatide","2023788-19-2","4,813.5","Dual GIP/GLP-1 receptor agonist — biased GIPR signalling","5 mg × 10 vials","/products/tirzepatide/"],
+  ["Retatrutide","2381089-83-2","4,731.5","Triple GIP/GLP-1/GCGR agonist — hepatic arm included","5 mg × 10 vials","/products/retatrutide/"],
+  ["Cagrilintide","2489551-48-6","4,100.7","Long-acting amylin analogue — non-incretin arm","5 mg × 10 vials","/products/cagrilintide/"],
+  ["AOD-9604","221231-10-3","1,815.1","hGH fragment 177–191 — adipocyte lipolysis model","2 mg × 10 vials","/products/aod-9604/"],
+  ["5-Amino-1MQ","42464-96-0","286.1","NNMT inhibitor — non-peptide adipocyte reagent","5 mg × 10 vials","/products/5-amino-1mq/"],
+  ["Adipotide","859216-15-2","2,557.2","Prohibitin-targeting peptidomimetic (FTPP)","5 mg × 10 vials","/products/adipotide/"],
+  ["MOTS-c","1627580-64-6","2,174.6","Mitochondrial-derived peptide — AMPK signalling","10 mg × 10 vials","/products/mots-c/"],
+  ["Mazdutide","2259884-03-0","4,476","Oxyntomodulin analogue — dual GCGR/GLP-1 agonist","10 mg × 10 vials","/products/mazdutide/"],
+  ["Survodutide","2805997-46-8","4,232","Dual GCGR/GLP-1 agonist — hepatic metabolism models","10 mg × 10 vials","/products/survodutide/"],
+  ["Vitamin B12","68-19-9","1,355.4","Cobamide cofactor — one-carbon and methylation research","10 mL × 10 vials","/products/vitamin-b12/"],
+  ["Lipo-C","Multi-component blend","—","Lipotropic liquid vehicle — defined formulation","10 mL × 10 vials","/products/lipo-c/"],
+  ["Lipo-C with B12","Multi-component blend + B12","—","Lipotropic vehicle with cyanocobalamin component","10 mL × 10 vials","/products/lipo-c-with-b12/"]
 ];
-const faqJson = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What's the difference between Semaglutide and Tirzepatide?", "acceptedAnswer": {"@type": "Answer", "text": "Semaglutide activates GLP-1 receptors only. Tirzepatide activates both GLP-1 and GIP receptors. In research, dual agonism shows enhanced metabolic effects compared to GLP-1 alone. Retatrutide adds a third target (GCGR)."}}, {"@type": "Question", "name": "Do you offer fixed-dose combination kits?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We produce custom fixed-dose combinations — for example, Cagrilintide 5mg + Semaglutide 5mg in a single vial. Minimum order quantities apply for custom formulations."}}, {"@type": "Question", "name": "What purity do your GLP-1 peptides meet?", "acceptedAnswer": {"@type": "Answer", "text": "All five products target ≥99% purity by HPLC. Lower-purity material is not released. Full analytical documentation — HPLC chromatogram, mass spectrometry data — available on request with every batch."}}, {"@type": "Question", "name": "How does volume pricing work for bulk orders?", "acceptedAnswer": {"@type": "Answer", "text": "Tiered pricing starts at 1-3 kits, with progressive discounts at 4-9 kits, 10-24 kits, 25-49 kits, and 50+ kits. Contact our sales team for a detailed quotation based on your projected monthly volume."}}]};
+
+const faqJson = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+  {"@type": "Question", "name": "What is the difference between a single, dual and triple agonist?", "acceptedAnswer": {"@type": "Answer", "text": "The label describes how many receptor families the molecule engages. Semaglutide is a single GLP-1 receptor agonist. Tirzepatide engages GIPR and GLP-1R. Retatrutide engages GIPR, GLP-1R and GCGR. More receptors change the number of variables in a study, not automatically the quality of the molecule."}},
+  {"@type": "Question", "name": "Is a triple agonist the right first purchase for a new metabolic programme?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. A single-receptor tool gives a cleaner baseline and a cheaper failure. Add a dual or triple agonist once the assay can distinguish the pathways you are adding, and once your documentation process can handle per-component identity data."}},
+  {"@type": "Question", "name": "How are custom blends documented?", "acceptedAnswer": {"@type": "Answer", "text": "Ask for per-component identity and a ratio assay, not one COA for the blend. A blended chromatogram can hide co-eluting impurities and cannot attribute an unknown peak to a specific component. Each component should be listed with its own batch number and theoretical mass."}},
+  {"@type": "Question", "name": "What does at least 99% by HPLC actually mean?", "acceptedAnswer": {"@type": "Answer", "text": "It is an area-percent figure from a chromatogram at a stated wavelength, usually 214 nm. It is not mass balance, peptide content or counter-ion-free purity. Ask for the chromatogram, the integration method and a separate peptide-content value before treating the number as a specification."}},
+  {"@type": "Question", "name": "Can these materials be used in humans or animals?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every SKU on this page is supplied for laboratory research only. It is not for human or veterinary use, diagnosis, treatment, compounding or cosmetic application. Buyers are responsible for confirming that purchase and use are lawful in their jurisdiction."}}
+]};
+
 const breadcrumbLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -39,8 +47,8 @@ const allJsonLd = [jsonLd, faqJson, breadcrumbLd];
 ---
 
 <PageLayout
-  title="Metabolic Peptides | Wholesale"
-  description="Semaglutide, Tirzepatide, Retatrutide, Cagrilintide and AOD-9604 for metabolic research: ≥99% HPLC, 10-vial kits, batch COA and tiered bulk pricing."
+  title="Metabolic Research Peptides: GLP-1, GIP & Amylin Sourcing"
+  description="Compare 13 metabolic research peptides by receptor target, kit format and batch documentation — GLP-1, GIP, glucagon, amylin and adjacent reagents."
   jsonLd={allJsonLd}
 >
 <RuoNotice />
@@ -54,11 +62,11 @@ const allJsonLd = [jsonLd, faqJson, breadcrumbLd];
       <span class="text-accent">Metabolic Research</span>
     </nav>
     <h1 class="text-white text-3xl md:text-5xl">Metabolic Research Peptides</h1>
-    <p class="text-xl text-gray-300 mt-4 max-w-2xl">GLP-1 receptor agonists & metabolic modulators — factory-direct, batch-traceable</p>
+    <p class="text-xl text-gray-300 mt-4 max-w-2xl">Thirteen catalog SKUs across incretin, amylin, lipolytic and adjacent metabolic research — specified at the batch level, not the brochure level.</p>
     <div class="mt-4">
       <a href="/download/product-list-price.pdf" download class="inline-flex items-center gap-2 bg-accent/20 hover:bg-accent/30 border border-accent/40 text-accent font-semibold px-5 py-2.5 rounded-xl text-sm transition-all duration-200 hover:-translate-y-0.5">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-        Product List & Price (PDF)
+        Product List &amp; Price (PDF)
         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
       </a>
     </div>
@@ -66,10 +74,10 @@ const allJsonLd = [jsonLd, faqJson, breadcrumbLd];
     <div class="card bg-gradient-to-br from-emerald-50 to-white border-emerald-200 mt-6 p-5">
       <h2 class="text-sm uppercase tracking-widest text-gray-400 mb-3">Key Statistics</h2>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-        <div><span class="block text-2xl font-bold text-primary">10</span><span class="text-xs text-gray-500">Research Peptides</span></div>
-        <div><span class="block text-2xl font-bold text-primary">3</span><span class="text-xs text-gray-500">Receptor Tiers (1/2/3)</span></div>
-        <div><span class="block text-2xl font-bold text-primary">$125B</span><span class="text-xs text-gray-500">Market by 2030 [Source: Industry]</span></div>
-        <div><span class="block text-2xl font-bold text-primary">10–30%</span><span class="text-xs text-gray-500">Bulk Discount Range</span></div>
+        <div><span class="block text-2xl font-bold text-primary">13</span><span class="text-xs text-gray-500">Catalog SKUs</span></div>
+        <div><span class="block text-2xl font-bold text-primary">4</span><span class="text-xs text-gray-500">Receptor Families</span></div>
+        <div><span class="block text-2xl font-bold text-primary">≥99%</span><span class="text-xs text-gray-500">HPLC Release Target</span></div>
+        <div><span class="block text-2xl font-bold text-primary">10</span><span class="text-xs text-gray-500">Vials per Standard Kit</span></div>
       </div>
     </div>
 
@@ -79,18 +87,23 @@ const allJsonLd = [jsonLd, faqJson, breadcrumbLd];
 <section class="section bg-white">
   <div class="container-wide mx-auto px-4">
     <div class="max-w-4xl">
-      <p class="text-lg text-gray-600">The metabolic peptide category is the highest-volume segment in research peptide supply — driven by global demand for GLP-1 receptor agonists. PeptideSourceHub manufactures all five metabolic peptides in-house, with synthesis capacity scaled for bulk orders. Semaglutide and Tirzepatide together account for over 40% of our B2B production volume.</p>
-      <div class="flex flex-wrap gap-3 mt-6">
-        <a href="/contact/" class="btn-primary group">Get a Quote <svg class="w-4 h-4 inline transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
-        <a href="/blog/peptide-quality-guide/" class="btn-outline text-primary border-primary/30 hover:bg-primary hover:text-white">Peptide Quality Guide →</a>
-      </div>
+      <h2 class="mb-6">The Metabolic Portfolio in 2026</h2>
+      <p class="text-lg text-gray-600">The metabolic category is no longer a synonym for one receptor. A buyer entering this page may need a clean GLP-1 receptor tool, a dual-incretin comparator, a triple agonist with a hepatic arm, an amylin analogue for an orthogonal control, or a non-peptide reagent for an adipocyte assay. Those are different purchases with different documentation risks. The catalog is organized around that reality rather than around a single molecule family.</p>
+      <p class="mt-4 text-gray-600">Semaglutide and Tirzepatide account for over 40% of our B2B production volume, which is why they anchor the portfolio and why their batch records are the most frequently audited. The remaining SKUs answer narrower questions: Cagrilintide for amylin-receptor work, Retatrutide for triple-agonist designs, Mazdutide and Survodutide for glucagon-receptor balance, AOD-9604 for lipolytic fragment studies, and 5-Amino-1MQ, Adipotide and MOTS-c for adipocyte or mitochondrial readouts. Vitamin B12 and the Lipo-C vehicles sit at the formulation edge of the category and are priced as reagents, not as agonists.</p>
+      <p class="mt-4 text-gray-600">That breadth creates a purchasing trap. A catalog with thirteen SKUs invites a thirteen-SKU order, and most programmes do not need one. The useful question is not "what else is available" but "which comparator makes my result interpretable". The sections below work from receptor target outward, then apply the same logic to documentation and to a worked sourcing case.</p>
     </div>
+
+    <figure class="max-w-4xl mx-auto mt-8">
+      <img src="/images/pillar-cluster/metabolic-receptor-axis.webp" alt="Abstract illustration of three translucent signaling helices crossing a cell membrane in teal and amber" width="1600" height="900" loading="lazy" class="rounded-2xl border border-gray-200 w-full h-auto" />
+      <figcaption class="text-xs text-gray-500 mt-2 text-center">Concept illustration of receptor signalling across a membrane. Not a product, batch or laboratory photograph.</figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="section dot-pattern">
   <div class="container-wide mx-auto px-4">
-    <h2 class="text-center mb-10">Receptor Target Comparison</h2>
+    <h2 class="text-center mb-4">Receptor Targets and What They Change</h2>
+    <p class="text-gray-600 text-center max-w-3xl mx-auto mb-8">Receptor selectivity decides which readouts can be attributed to the molecule and which are confounded by a second pathway. The table maps the catalog against the four receptor families that matter in this category. A check mark means the molecule is designed to engage that receptor; it does not mean equal potency across targets.</p>
     <div class="max-w-5xl mx-auto overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
       <table class="w-full text-sm bg-white">
         <thead>
@@ -101,23 +114,30 @@ const allJsonLd = [jsonLd, faqJson, breadcrumbLd];
             <th class="text-center py-3 px-4 font-semibold text-primary">Retatrutide</th>
             <th class="text-center py-3 px-4 font-semibold text-primary">Cagrilintide</th>
             <th class="text-center py-3 px-4 font-semibold text-primary">AOD-9604</th>
-            <th class="text-left py-3 px-5 font-semibold text-primary">Primary Effect</th>
+            <th class="text-left py-3 px-5 font-semibold text-primary">Primary Research Readout</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="border-b border-gray-100"><td class="py-3 px-5 font-medium text-primary">GLP-1R</td><td class="text-center py-3 px-4"><span class="text-green-600 font-bold">✓</span></td><td class="text-center py-3 px-4"><span class="text-green-600 font-bold">✓</span></td><td class="text-center py-3 px-4"><span class="text-green-600 font-bold">✓</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="py-3 px-5 text-gray-600">Insulin secretion, gastric emptying</td></tr>
-          <tr class="border-b border-gray-100 bg-gray-50/50"><td class="py-3 px-5 font-medium text-primary">GIPR</td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="text-center py-3 px-4"><span class="text-green-600 font-bold">✓</span></td><td class="text-center py-3 px-4"><span class="text-green-600 font-bold">✓</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="py-3 px-5 text-gray-600">Insulin sensitivity, lipid metabolism</td></tr>
-          <tr class="border-b border-gray-100"><td class="py-3 px-5 font-medium text-primary">GCGR</td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="text-center py-3 px-4"><span class="text-green-600 font-bold">✓</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="py-3 px-5 text-gray-600">Energy expenditure, lipolysis</td></tr>
-          <tr><td class="py-3 px-5 font-medium text-primary">AMY-R</td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="text-center py-3 px-4"><span class="text-green-600 font-bold">✓</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="py-3 px-5 text-gray-600">Appetite, delayed gastric emptying</td></tr>
+          <tr class="border-b border-gray-100"><td class="py-3 px-5 font-medium text-primary">GLP-1R</td><td class="text-center py-3 px-4"><span class="text-green-600 font-bold">✓</span></td><td class="text-center py-3 px-4"><span class="text-green-600 font-bold">✓</span></td><td class="text-center py-3 px-4"><span class="text-green-600 font-bold">✓</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="py-3 px-5 text-gray-600">cAMP, insulin secretion, receptor internalisation</td></tr>
+          <tr class="border-b border-gray-100 bg-gray-50/50"><td class="py-3 px-5 font-medium text-primary">GIPR</td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="text-center py-3 px-4"><span class="text-green-600 font-bold">✓</span></td><td class="text-center py-3 px-4"><span class="text-green-600 font-bold">✓</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="py-3 px-5 text-gray-600">Insulin sensitivity, adipocyte lipid handling</td></tr>
+          <tr class="border-b border-gray-100"><td class="py-3 px-5 font-medium text-primary">GCGR</td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="text-center py-3 px-4"><span class="text-green-600 font-bold">✓</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="py-3 px-5 text-gray-600">Hepatic glucose output, lipid oxidation</td></tr>
+          <tr><td class="py-3 px-5 font-medium text-primary">AMY-R</td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="text-center py-3 px-4"><span class="text-green-600 font-bold">✓</span></td><td class="text-center py-3 px-4"><span class="text-gray-300">—</span></td><td class="py-3 px-5 text-gray-600">Amylin-receptor signalling, gastric emptying models</td></tr>
         </tbody>
       </table>
+    </div>
+    <div class="max-w-4xl mx-auto mt-6 text-gray-600 space-y-4">
+      <p>GLP-1R is the best-characterised target in the set. Its signalling is tissue-dependent, and the receptor is expressed in pancreatic islets, the brainstem and the hypothalamus, so a single cell line rarely captures the full response [1]. That matters for supplier selection because a molecule that performs well in a cAMP assay may behave differently in an islet or neuronal model.</p>
+      <p>GIPR adds a second variable. Tirzepatide is not a balanced dual agonist: published pharmacology describes biased signalling at GIPR and lower potency at GLP-1R, which is why "dual" should be read as a receptor profile rather than a claim of equal activity [2]. A study that treats the two arms as interchangeable will produce a result that cannot be attributed.</p>
+      <p>GCGR is the hepatic arm in Retatrutide, Mazdutide and Survodutide. Glucagon-receptor engagement is deliberate in those designs; it is not an impurity or an off-target effect. The trade-off is that hepatic glucose output and lipid oxidation move in opposite directions in some models, so a hepatocyte readout needs a design that can separate them [3].</p>
+      <p>AMY-R is a separate family. Cagrilintide is an amylin analogue, not an incretin, and its value in a study is usually as an orthogonal arm rather than as a substitute for a GLP-1 agonist [4]. Grouping it with the incretins because it is sold in the same category is a common catalog-reading error.</p>
     </div>
   </div>
 </section>
 
 <section class="section bg-white">
   <div class="container-wide mx-auto px-4">
-    <h2 class="text-center mb-10">Product Specifications</h2>
+    <h2 class="text-center mb-4">Product Specifications and Batch Documentation</h2>
+    <p class="text-gray-600 text-center max-w-3xl mx-auto mb-8">CAS number and molecular weight are identity anchors, not quality claims. The specification table below is the catalog baseline; the batch record is what tells you whether a specific vial matches it.</p>
     <div class="max-w-5xl mx-auto overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
       <table class="w-full text-sm bg-white">
         <thead>
@@ -143,40 +163,76 @@ const allJsonLd = [jsonLd, faqJson, breadcrumbLd];
       </table>
     </div>
     <p class="text-gray-500 text-sm mt-4 text-center">All products: ≥99% purity by HPLC · Lyophilized powder · COA included · Store at 2–8°C · Protect from light</p>
+    <div class="max-w-4xl mx-auto mt-6 text-gray-600 space-y-4">
+      <p>HPLC purity is an area-percent measurement, usually taken at 214 nm for peptides. It answers "what fraction of the UV-absorbing peak area is the target peak" and nothing more. It is not mass balance, it does not measure water or counter-ion content, and it can be flattered by a poorly resolved method. ICH Q2(R2) sets out the validation characteristics that make an analytical procedure fit for its purpose: specificity, accuracy, precision, linearity, range and robustness [6]. A supplier who cannot state the column, gradient and wavelength has not given you a method, only a number. Our <a href="/blog/peptide-purity-hplc-explained/" class="text-accent-dark underline">plain-language HPLC guide</a> walks through the same distinction with worked chromatograms.</p>
+      <p>Mass spectrometry answers a different question: is the dominant mass the one the sequence predicts? For Semaglutide the theoretical value is 4,113.6 Da, and a deconvoluted spectrum should land there within the method's tolerance [8]. Sodium and potassium adducts are common and are not synthesis failures, but they should be annotated rather than hidden. A pass/fail certificate that omits the raw spectrum removes the buyer's ability to tell an adduct from a deletion. The <a href="/quality-and-testing/coa-verification/" class="text-accent-dark underline">COA verification walkthrough</a> shows which fields to reconcile against the vial.</p>
+      <p>Peptide content is the third number. A vial can be 99% pure by HPLC and still contain a significant fraction of water, acetate or trifluoroacetate. For cell-based work, the counter-ion matters: TFA salts can affect some assays at higher concentrations, so ask whether the batch is an acetate or TFA salt and whether residual TFA was measured. FDA Q6A is a useful frame for what a specification should contain — identity, purity, assay and impurities, each with a justified acceptance criterion [7].</p>
+      <p>Retest date is not the same as expiry. Research-grade lyophilized powder is typically assigned a retest date based on stability data, and the date should fall outside your study window, not on the last day of it. Batch number, fill weight and storage condition belong on the same certificate. If any of those fields is missing, the document is a marketing sheet. Our <a href="/blog/batch-consistency-and-retest-policy/" class="text-accent-dark underline">batch consistency and retest policy</a> explains how we assign those dates.</p>
+    </div>
   </div>
 </section>
 
 <section class="section bg-surface">
   <div class="container-wide mx-auto px-4">
-    <h2 class="text-center mb-10">Portfolio Strategy Scenarios</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-      <div class="card p-6 text-center">
-        <div class="text-4xl mb-4">🏪</div>
-        <h3 class="font-bold mb-3">Distributor Portfolio</h3>
-        <p class="text-gray-600 text-sm">Start with <a href="/products/semaglutide/" class="text-accent-dark hover:underline font-medium">Semaglutide</a> as your anchor SKU. Add <a href="/products/tirzepatide/" class="text-accent-dark hover:underline font-medium">Tirzepatide</a> for premium positioning. Introduce <a href="/products/cagrilintide/" class="text-accent-dark hover:underline font-medium">Cagrilintide</a> as complementary upsell.</p>
-      </div>
-      <div class="card p-6 text-center">
-        <div class="text-4xl mb-4">🏷️</div>
-        <h3 class="font-bold mb-3">Private-Label OEM</h3>
-        <p class="text-gray-600 text-sm">Launch branded Semaglutide + Tirzepatide dual line. Differentiate with fixed-dose Cagrilintide/GLP-1 combination kits.</p>
-      </div>
-      <div class="card p-6 text-center">
-        <div class="text-4xl mb-4">🔬</div>
-        <h3 class="font-bold mb-3">Research Consortium</h3>
-        <p class="text-gray-600 text-sm">Source all 5 molecules from one factory for protocol consistency. Batch traceability across the entire portfolio.</p>
-      </div>
+    <h2 class="text-center mb-4">Reading the Agonism Tier</h2>
+    <p class="text-gray-600 text-center max-w-3xl mx-auto mb-8">Single, dual and triple are useful shorthand, but they describe receptor count, not study quality. The right tier is the one that lets your readout distinguish the pathway you are testing.</p>
+    <div class="max-w-5xl mx-auto overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+      <table class="w-full text-sm bg-white">
+        <thead>
+          <tr class="bg-gray-50 border-b-2 border-gray-200">
+            <th class="text-left py-3 px-5 font-semibold text-primary">Tier</th>
+            <th class="text-left py-3 px-4 font-semibold text-primary">Catalog molecules</th>
+            <th class="text-left py-3 px-4 font-semibold text-primary">What the design adds</th>
+            <th class="text-left py-3 px-4 font-semibold text-primary">Comparator logic</th>
+            <th class="text-left py-3 px-5 font-semibold text-primary">Main documentation risk</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-gray-100"><td class="py-3 px-5 font-medium text-primary">Single GLP-1R</td><td class="py-3 px-4 text-gray-600 text-sm">Semaglutide</td><td class="py-3 px-4 text-gray-600 text-sm">One receptor, one primary pathway</td><td class="py-3 px-4 text-gray-600 text-sm">Baseline for any new GLP-1R ligand</td><td class="py-3 px-5 text-gray-600 text-sm">Purity number without a chromatogram</td></tr>
+          <tr class="border-b border-gray-100 bg-gray-50/50"><td class="py-3 px-5 font-medium text-primary">Dual GIP/GLP-1R</td><td class="py-3 px-4 text-gray-600 text-sm">Tirzepatide</td><td class="py-3 px-4 text-gray-600 text-sm">GIPR arm, biased signalling</td><td class="py-3 px-4 text-gray-600 text-sm">Needs a GIPR-blocked or GIPR-null arm</td><td class="py-3 px-5 text-gray-600 text-sm">Assuming equal potency at both receptors</td></tr>
+          <tr class="border-b border-gray-100"><td class="py-3 px-5 font-medium text-primary">Triple GIP/GLP-1/GCGR</td><td class="py-3 px-4 text-gray-600 text-sm">Retatrutide</td><td class="py-3 px-4 text-gray-600 text-sm">Hepatic glucagon arm</td><td class="py-3 px-4 text-gray-600 text-sm">Needs a hepatocyte or liver endpoint</td><td class="py-3 px-5 text-gray-600 text-sm">Attributing a hepatic effect to incretins</td></tr>
+          <tr class="border-b border-gray-100 bg-gray-50/50"><td class="py-3 px-5 font-medium text-primary">Dual GCGR/GLP-1</td><td class="py-3 px-4 text-gray-600 text-sm">Mazdutide, Survodutide</td><td class="py-3 px-4 text-gray-600 text-sm">Oxyntomodulin-style receptor balance</td><td class="py-3 px-4 text-gray-600 text-sm">Compare against a pure GLP-1R tool</td><td class="py-3 px-5 text-gray-600 text-sm">Unclear receptor-activity ratio</td></tr>
+          <tr><td class="py-3 px-5 font-medium text-primary">Amylin</td><td class="py-3 px-4 text-gray-600 text-sm">Cagrilintide</td><td class="py-3 px-4 text-gray-600 text-sm">Non-incretin orthogonal arm</td><td class="py-3 px-4 text-gray-600 text-sm">Pairs with, rather than replaces, a GLP-1R arm</td><td class="py-3 px-5 text-gray-600 text-sm">Category confusion with incretins</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="max-w-4xl mx-auto mt-6 text-gray-600 space-y-4">
+      <p>The single-receptor tier is underrated. Semaglutide is the molecule most likely to be found in a comparator arm, and its value is precisely that it does not engage GIPR or GCGR. If your assay shows an effect with Semaglutide and a larger effect with Tirzepatide, you have a hint that the GIPR arm contributes; if your assay cannot detect the Semaglutide effect at all, the dual-agonist result is uninterpretable.</p>
+      <p>The triple tier is the most demanding. Retatrutide's glucagon component is part of the design, and a study that uses only an adipocyte or beta-cell readout will miss the hepatic variable entirely [3]. That does not make it a bad molecule; it makes it the wrong tool for a single-cell-type screen. Mazdutide and Survodutide sit in a similar position: they are oxyntomodulin analogues with a deliberate GCGR/GLP-1 balance, and the ratio is the thing to characterise, not just the presence of two check marks [2]. The <a href="/products/compare/" class="text-accent-dark underline">comparison hub</a> covers the pairs where head-to-head data already exists.</p>
+      <p>There is also a commercial version of the same mistake. A buyer sees three receptor columns, assumes three is better, and buys the triple agonist as a first SKU. The order looks sophisticated and the study becomes harder to defend. The cheaper sequence is usually a single-receptor anchor, then one added arm once the assay has a stable baseline.</p>
     </div>
   </div>
 </section>
 
 <section class="section bg-white">
-  <div class="container-narrow mx-auto px-4">
-    <h2 class="text-center mb-10">FAQ</h2>
-    <div class="space-y-3 max-w-3xl mx-auto">
-      <details class="card group cursor-pointer"><summary class="font-semibold text-primary hover:text-accent">What's the difference between Semaglutide and Tirzepatide?</summary><p class="mt-3 text-gray-600 text-sm">Semaglutide activates GLP-1 receptors only. Tirzepatide activates both GLP-1 and GIP receptors. In research, dual agonism shows enhanced metabolic effects compared to GLP-1 alone. Retatrutide adds a third target (GCGR).</p></details>
-      <details class="card group cursor-pointer"><summary class="font-semibold text-primary hover:text-accent">Do you offer fixed-dose combination kits?</summary><p class="mt-3 text-gray-600 text-sm">Yes. We produce custom fixed-dose combinations — for example, Cagrilintide 5mg + Semaglutide 5mg in a single vial. Minimum order quantities apply for custom formulations.</p></details>
-      <details class="card group cursor-pointer"><summary class="font-semibold text-primary hover:text-accent">What purity do your GLP-1 peptides meet?</summary><p class="mt-3 text-gray-600 text-sm">All five products target ≥99% purity by HPLC. Lower-purity material is not released. Full analytical documentation — HPLC chromatogram, mass spectrometry data — available on request with every batch.</p></details>
-      <details class="card group cursor-pointer"><summary class="font-semibold text-primary hover:text-accent">How does volume pricing work for bulk orders?</summary><p class="mt-3 text-gray-600 text-sm">Tiered pricing starts at 1-3 kits, with progressive discounts at 4-9 kits, 10-24 kits, 25-49 kits, and 50+ kits. Contact our sales team for a detailed quotation based on your projected monthly volume.</p></details>
+  <div class="container-wide mx-auto px-4">
+    <h2 class="text-center mb-4">The Non-Incretin and Adjacent Reagents</h2>
+    <p class="text-gray-600 text-center max-w-3xl mx-auto mb-8">Four of the thirteen SKUs are not incretin agonists, and three more are formulation or vehicle products. Reading them as interchangeable with the GLP-1 line is the fastest way to buy the wrong material.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
+      <div class="card p-5">
+        <h3 class="font-bold text-primary mb-2">Cagrilintide — amylin, not incretin</h3>
+        <p class="text-sm text-gray-600">A long-acting amylin analogue that signals through AMY-R complexes rather than GLP-1R [4]. It is the natural orthogonal arm for a GLP-1 study because it tests a different receptor family with a different downstream readout. It is not a substitute for Semaglutide and should not be documented as one. The <a href="/blog/cagrilintide-wholesale-guide/" class="text-accent-dark underline">cagrilintide wholesale guide</a> covers its sourcing profile.</p>
+      </div>
+      <div class="card p-5">
+        <h3 class="font-bold text-primary mb-2">AOD-9604 — hGH fragment 177–191</h3>
+        <p class="text-sm text-gray-600">A 16-amino-acid fragment of human growth hormone used in adipocyte lipolysis models. It is not a GLP-1 agonist and does not engage the incretin receptors. Its research value is as a non-incretin control for lipid-handling experiments, which is why it belongs in the metabolic catalog but not in the incretin comparison table.</p>
+      </div>
+      <div class="card p-5">
+        <h3 class="font-bold text-primary mb-2">Adipotide — a peptidomimetic, not a hormone</h3>
+        <p class="text-sm text-gray-600">An FTPP-class peptidomimetic that targets prohibitin on adipose vasculature. Activity is species-dependent, so the model matters before the catalog number does. It is a preclinical tool, not a formulation ingredient, and it should be quoted with the same identity documentation as a peptide.</p>
+      </div>
+      <div class="card p-5">
+        <h3 class="font-bold text-primary mb-2">5-Amino-1MQ — the non-peptide</h3>
+        <p class="text-sm text-gray-600">An NNMT inhibitor supplied as a small molecule, not a peptide. It is catalogued for adipocyte and NAD+ metabolism work. Buyers who assume every SKU in a peptide catalog is a peptide are surprised by the handling and solubility differences, so the distinction belongs on the quote, not in the fine print.</p>
+      </div>
+      <div class="card p-5">
+        <h3 class="font-bold text-primary mb-2">MOTS-c — mitochondrial arm</h3>
+        <p class="text-sm text-gray-600">A mitochondrial-derived peptide studied in the context of AMPK signalling and metabolic stress. It is a useful third arm when the question is mitochondrial adaptation rather than receptor agonism, and it has no business being described as a GLP-1 alternative.</p>
+      </div>
+      <div class="card p-5">
+        <h3 class="font-bold text-primary mb-2">B12 and Lipo-C — vehicles and cofactors</h3>
+        <p class="text-sm text-gray-600">Vitamin B12 is a cobamide cofactor for one-carbon and methylation research; the Lipo-C products are defined liquid vehicles. They are formulation reagents, not receptor agonists. B12 is photolabile, so the batch record and the storage instruction matter more than the label claim.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -201,46 +257,118 @@ const allJsonLd = [jsonLd, faqJson, breadcrumbLd];
           <tr class="border-b border-gray-100 bg-white"><td class="py-3 px-5 font-medium text-primary">Triple-agonist or hepatic endpoint</td><td class="py-3 px-4 text-gray-600 text-sm">Retatrutide</td><td class="py-3 px-4 text-gray-600 text-sm">GIPR, GLP-1R and GCGR</td><td class="py-3 px-4 text-gray-600 text-sm">Batch COA, HPLC, MS against 4,731.5 Da</td></tr>
           <tr class="border-b border-gray-100 bg-gray-50/50"><td class="py-3 px-5 font-medium text-primary">Amylin arm beside a GLP-1 arm</td><td class="py-3 px-4 text-gray-600 text-sm">Cagrilintide</td><td class="py-3 px-4 text-gray-600 text-sm">AMY-R</td><td class="py-3 px-4 text-gray-600 text-sm">Batch COA, HPLC, MS against 4,100.7 Da</td></tr>
           <tr class="border-b border-gray-100 bg-white"><td class="py-3 px-5 font-medium text-primary">Non-incretin lipolytic control</td><td class="py-3 px-4 text-gray-600 text-sm">AOD-9604</td><td class="py-3 px-4 text-gray-600 text-sm">hGH fragment 177–191</td><td class="py-3 px-4 text-gray-600 text-sm">Batch COA, HPLC, MS against 1,815.1 Da</td></tr>
+          <tr class="border-b border-gray-100 bg-gray-50/50"><td class="py-3 px-5 font-medium text-primary">Adipocyte reagent, non-peptide</td><td class="py-3 px-4 text-gray-600 text-sm">5-Amino-1MQ</td><td class="py-3 px-4 text-gray-600 text-sm">NNMT inhibition</td><td class="py-3 px-4 text-gray-600 text-sm">Identity, assay, purity and solubility data</td></tr>
+          <tr class="border-b border-gray-100 bg-white"><td class="py-3 px-5 font-medium text-primary">Mitochondrial or AMPK arm</td><td class="py-3 px-4 text-gray-600 text-sm">MOTS-c</td><td class="py-3 px-4 text-gray-600 text-sm">Mitochondrial-derived peptide</td><td class="py-3 px-4 text-gray-600 text-sm">Batch COA, HPLC, MS against 2,174.6 Da</td></tr>
+          <tr><td class="py-3 px-5 font-medium text-primary">Vehicle or cofactor control</td><td class="py-3 px-4 text-gray-600 text-sm">Lipo-C, Lipo-C with B12, Vitamin B12</td><td class="py-3 px-4 text-gray-600 text-sm">Formulation only</td><td class="py-3 px-4 text-gray-600 text-sm">Composition, concentration, appearance, sterility statement</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="text-gray-500 text-sm mt-4 text-center max-w-3xl mx-auto">Two-molecule work is quoted as a custom combination; ask for each component to be listed separately rather than as a single blended line.</p>
+    <p class="text-gray-500 text-sm mt-4 text-center max-w-3xl mx-auto">Two-molecule work is quoted as a <a href="/oem-custom/" class="text-accent-dark underline">custom combination</a>; ask for each component to be listed separately rather than as a single blended line. Pre-formulated pairs sit in the <a href="/products/specialty-stacks/" class="text-accent-dark underline">specialty stacks</a> catalog.</p>
   </div>
 </section>
 
 <section class="section bg-white">
   <div class="container-narrow mx-auto px-4">
-    <h2 class="text-center mb-8">How to Evaluate a Quote in This Category</h2>
+    <h2 class="text-center mb-4">A Worked Sourcing Case: Twelve-Week Combination Study</h2>
+    <p class="text-gray-600">A university metabolic lab is planning a twelve-week in-vitro comparison in two models: differentiated adipocytes and hepatocyte spheroids. The design has four arms — vehicle, Semaglutide, Tirzepatide and Cagrilintide — four timepoints, triplicate wells and two independent passages. That is 192 wells per model, 384 wells total, at 200 µL per well. The lab's first instinct is to order one kit of each molecule and move on. The calculation says something different.</p>
+    <p class="mt-4 text-gray-600">At a 1 µM assay concentration, a 4,113.6 Da peptide needs about 0.82 µg per well. Across 384 wells that is roughly 0.32 mg of active material, or about 6% of a single 5 mg vial. Mass is not the constraint. The constraints are aliquot integrity, the number of freeze-thaw cycles a working stock can tolerate, and whether the batch record can support the receptor assignment. The lab orders two kits per active arm: one for method qualification and one for the run, with two reserve vials held back. The vehicle arm uses the matching Lipo-C or buffer system so that the formulation is not a confounder.</p>
+    <p class="mt-4 text-gray-600">Two quotes come back. Supplier A offers a blended three-in-one kit at 12% less, with one COA for the blend and a three-week lead time. Supplier B quotes separate vials at 18% more, with a four-week lead time, and includes a batch-specific COA, the raw HPLC chromatogram and a deconvoluted MS spectrum for each component. The lab chooses B. The deciding factor is not purity; both suppliers claim at least 99% by HPLC. It is that a blended chromatogram cannot attribute a co-eluting impurity to Semaglutide, Tirzepatide or Cagrilintide, and the study's entire logic depends on knowing which receptor arm each vial belongs to.</p>
+    <div class="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm my-6">
+      <table class="w-full text-sm">
+        <thead><tr class="bg-gray-50 border-b-2 border-gray-200"><th class="text-left py-3 px-5 font-semibold text-primary">Decision point</th><th class="text-left py-3 px-5 font-semibold text-primary">Supplier A</th><th class="text-left py-3 px-5 font-semibold text-primary">Supplier B</th><th class="text-left py-3 px-5 font-semibold text-primary">Why it mattered</th></tr></thead>
+        <tbody>
+          <tr class="border-b border-gray-100"><td class="py-3 px-5 font-medium">Format</td><td class="py-3 px-5 text-gray-600 text-sm">Blended 3-in-1 kit</td><td class="py-3 px-5 text-gray-600 text-sm">Separate vials per component</td><td class="py-3 px-5 text-gray-600 text-sm">Receptor arms must be independently assignable</td></tr>
+          <tr class="border-b border-gray-100 bg-gray-50/50"><td class="py-3 px-5 font-medium">COA scope</td><td class="py-3 px-5 text-gray-600 text-sm">One certificate for the blend</td><td class="py-3 px-5 text-gray-600 text-sm">One certificate per component batch</td><td class="py-3 px-5 text-gray-600 text-sm">Impurity attribution and audit trail</td></tr>
+          <tr class="border-b border-gray-100"><td class="py-3 px-5 font-medium">Raw data</td><td class="py-3 px-5 text-gray-600 text-sm">Purity number only</td><td class="py-3 px-5 text-gray-600 text-sm">Chromatogram and MS spectrum</td><td class="py-3 px-5 text-gray-600 text-sm">Adducts can be distinguished from deletions</td></tr>
+          <tr class="border-b border-gray-100 bg-gray-50/50"><td class="py-3 px-5 font-medium">Lead time</td><td class="py-3 px-5 text-gray-600 text-sm">3 weeks</td><td class="py-3 px-5 text-gray-600 text-sm">4 weeks</td><td class="py-3 px-5 text-gray-600 text-sm">One week is cheaper than a repeated run</td></tr>
+          <tr><td class="py-3 px-5 font-medium">Price</td><td class="py-3 px-5 text-gray-600 text-sm">12% lower</td><td class="py-3 px-5 text-gray-600 text-sm">18% higher</td><td class="py-3 px-5 text-gray-600 text-sm">Documentation is part of the deliverable</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 text-gray-600">At week six, one Semaglutide vial shows a dominant mass at 4,135.6 Da instead of 4,113.6 Da. The difference is 22 Da, consistent with a sodium adduct rather than a sequence error. Supplier B's raw spectrum shows the adduct and the monoisotopic mass, so the lab can document the observation and continue. Under Supplier A's pass/fail certificate, the same vial would have looked like a failed identity test, triggering a replacement and a two-week delay. The lesson is not that one supplier is dishonest; it is that the format of the evidence determines what the buyer can do with it.</p>
+    <p class="mt-4 text-gray-600">The study also changes the order size. Because the lab needs method qualification before the main run, it buys two kits per active arm and one vehicle kit, not four kits total. That is a smaller first order than the catalog would suggest and a larger documentation request than the quote form invites. Both are normal in this category. A supplier who cannot support a two-stage purchase is probably not set up for research buyers.</p>
+  </div>
+</section>
+
+<section class="section bg-surface">
+  <div class="container-narrow mx-auto px-4">
+    <h2 class="text-center mb-8">What a Quote Must Contain</h2>
     <div class="card p-6 max-w-3xl mx-auto">
-      <p class="text-gray-600">GLP-1 and amylin analogues are long sequences, so a quote without analytics is a price for an unverified powder. Work in this order:</p>
+      <p class="text-gray-600">GLP-1 and amylin analogues are long sequences, so a quote without analytics is a price for an unverified powder. Regulators have warned about unapproved GLP-1 products sold outside the regulated supply chain, including products whose identity and concentration could not be verified [5]. A quote that cannot document both is asking you to accept that risk. Work in this order:</p>
       <ul class="mt-4 space-y-2 text-sm text-gray-600 list-disc pl-5">
-          <li><span class="font-medium text-primary">COA</span> — batch-specific, not a generic example from a brochure</li>
-          <li><span class="font-medium text-primary">HPLC</span> — chromatogram with retention time and integration shown, not a purity number alone</li>
-          <li><span class="font-medium text-primary">MS</span> — deconvoluted mass against the theoretical value in the specification table above</li>
-          <li><span class="font-medium text-primary">Batch number</span> — must match the vials you receive</li>
-          <li><span class="font-medium text-primary">Retest date</span> — stated on the COA and inside your study window</li>
+        <li><span class="font-medium text-primary">Batch-specific COA</span> — the batch number must match the vials you receive, not a brochure example.</li>
+        <li><span class="font-medium text-primary">HPLC chromatogram</span> — column, gradient, wavelength, retention time and integration shown, not a purity number alone.</li>
+        <li><span class="font-medium text-primary">MS spectrum</span> — deconvoluted mass against the theoretical value in the specification table, with adducts annotated.</li>
+        <li><span class="font-medium text-primary">Peptide content</span> — a separate value from area-percent purity, with the method stated.</li>
+        <li><span class="font-medium text-primary">Counter-ion and residual solvents</span> — acetate or TFA, and the measured residual level where relevant.</li>
+        <li><span class="font-medium text-primary">Retest date</span> — stated on the COA and inside your study window.</li>
+        <li><span class="font-medium text-primary">Blend documentation</span> — per-component identity and ratio assay, not a single blended certificate.</li>
       </ul>
-      <p class="mt-4 text-sm text-gray-500">Price first and documents later is a sample request, not a purchase.</p>
+      <p class="mt-4 text-sm text-gray-500">Price first and documents later is a sample request, not a purchase. The <a href="/blog/supplier-due-diligence-questionnaire/" class="text-accent-dark underline">supplier due-diligence questionnaire</a> turns this list into questions you can send before the quote.</p>
+    </div>
+    <div class="card p-6 max-w-3xl mx-auto mt-6 bg-gradient-to-br from-amber-50 to-white border-amber-200">
+      <h3 class="font-bold text-primary mb-2">Where this category does not fit</h3>
+      <p class="text-gray-600 text-sm">This catalog is not a source of GMP-grade or pharmacopoeial material, and it is not intended for clinical supply, compounding, human use or veterinary use. A laboratory that needs a regulatory dossier, validated sterility or release against a monograph should use a manufacturer qualified for that work. In vitro metabolic research, method development and analytical reference work are the intended applications; anything that requires a marketing authorisation sits outside this category.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container-narrow mx-auto px-4">
+    <h2 class="text-center mb-8">The Author's Take</h2>
+    <div class="card p-6 max-w-3xl mx-auto space-y-5">
+      <div>
+        <h3 class="font-bold text-primary mb-2">Position</h3>
+        <p class="text-gray-600">Buy the comparator, not the headline. For most research programmes, the correct first purchase is a single-receptor tool plus one orthogonal arm — not the newest triple agonist and not a thirteen-SKU portfolio.</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-primary mb-2">Reasoning</h3>
+        <p class="text-gray-600">Receptor selectivity is the variable that makes a result interpretable. A triple agonist bundles three signals; if the readout resolves only one pathway, the extra receptors add ambiguity rather than depth. The same logic applies to documentation. A 99% HPLC number without a chromatogram is a claim, while a raw spectrum with an annotated sodium adduct is evidence a reviewer can follow. Buyers who optimize for price per vial often pay again in repeated runs. Buyers who optimize for a clean baseline and a complete batch record usually need fewer vials, fewer repeats and less internal explanation. That is a slower first order and a faster study.</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-primary mb-2">Disclosure</h3>
+        <p class="text-gray-600">PeptideSourceHub sells every SKU discussed on this page, so we benefit when a buyer expands a panel. The selection logic above is written to be usable against any supplier's quote, including ours. It favors fewer, better-documented SKUs over a larger order, which is not the advice that maximizes a catalog's short-term revenue.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="section bg-surface">
   <div class="container-narrow mx-auto px-4">
-    <h2 class="text-center mb-8">Where This Category Does Not Fit</h2>
-    <div class="card p-6 max-w-3xl mx-auto bg-gradient-to-br from-amber-50 to-white border-amber-200">
-      <p class="text-gray-600">This catalog is not a source of GMP-grade or pharmacopoeial material, and it is not intended for clinical supply, compounding, human use or veterinary use. A laboratory that needs a regulatory dossier, validated sterility or release against a monograph should use a manufacturer qualified for that work. In vitro metabolic research, method development and analytical reference work are the intended applications; anything that requires a marketing authorisation sits outside this category.</p>
+    <h2 class="text-center mb-10">FAQ</h2>
+    <div class="space-y-3 max-w-3xl mx-auto">
+      <details class="card group cursor-pointer"><summary class="font-semibold text-primary hover:text-accent">What is the difference between a single, dual and triple agonist?</summary><p class="mt-3 text-gray-600 text-sm">The label describes how many receptor families the molecule engages. Semaglutide is a single GLP-1 receptor agonist. Tirzepatide engages GIPR and GLP-1R. Retatrutide engages GIPR, GLP-1R and GCGR. More receptors change the number of variables in a study, not automatically the quality of the molecule.</p></details>
+      <details class="card group cursor-pointer"><summary class="font-semibold text-primary hover:text-accent">Is a triple agonist the right first purchase for a new metabolic programme?</summary><p class="mt-3 text-gray-600 text-sm">Usually not. A single-receptor tool gives a cleaner baseline and a cheaper failure. Add a dual or triple agonist once the assay can distinguish the pathways you are adding, and once your documentation process can handle per-component identity data.</p></details>
+      <details class="card group cursor-pointer"><summary class="font-semibold text-primary hover:text-accent">How are custom blends documented?</summary><p class="mt-3 text-gray-600 text-sm">Ask for per-component identity and a ratio assay, not one COA for the blend. A blended chromatogram can hide co-eluting impurities and cannot attribute an unknown peak to a specific component. Each component should be listed with its own batch number and theoretical mass.</p></details>
+      <details class="card group cursor-pointer"><summary class="font-semibold text-primary hover:text-accent">What does at least 99% by HPLC actually mean?</summary><p class="mt-3 text-gray-600 text-sm">It is an area-percent figure from a chromatogram at a stated wavelength, usually 214 nm. It is not mass balance, peptide content or counter-ion-free purity. Ask for the chromatogram, the integration method and a separate peptide-content value before treating the number as a specification.</p></details>
+      <details class="card group cursor-pointer"><summary class="font-semibold text-primary hover:text-accent">Can these materials be used in humans or animals?</summary><p class="mt-3 text-gray-600 text-sm">No. Every SKU on this page is supplied for laboratory research only. It is not for human or veterinary use, diagnosis, treatment, compounding or cosmetic application. Buyers are responsible for confirming that purchase and use are lawful in their jurisdiction.</p></details>
     </div>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container-narrow mx-auto px-4">
+    <h2 class="text-center mb-6">Sources</h2>
+    <ol class="max-w-3xl mx-auto space-y-3 text-sm text-gray-600 list-decimal pl-5">
+      <li>Drucker DJ. <a href="https://doi.org/10.1016/j.cmet.2018.03.001" class="text-accent-dark underline" target="_blank" rel="noopener">Mechanisms of Action and Therapeutic Application of Glucagon-like Peptide-1</a>. Cell Metabolism 27(4):740–756, 2018.</li>
+      <li>Willard FS, et al. <a href="https://doi.org/10.1172/jci.insight.140532" class="text-accent-dark underline" target="_blank" rel="noopener">Tirzepatide is an imbalanced and biased dual GIP and GLP-1 receptor agonist</a>. JCI Insight 5(17):e140532, 2020.</li>
+      <li>Coskun T, et al. <a href="https://doi.org/10.1016/j.cmet.2022.03.007" class="text-accent-dark underline" target="_blank" rel="noopener">LY3437943, a novel triple glucagon, GIP, and GLP-1 receptor agonist: from discovery to clinical proof of concept</a>. Cell Metabolism 34(9):1234–1247, 2022.</li>
+      <li>Lau DCW, et al. <a href="https://doi.org/10.1016/S0140-6736(21)02001-8" class="text-accent-dark underline" target="_blank" rel="noopener">Once-weekly cagrilintide for weight management in people with overweight and obesity: a phase 2 trial</a>. The Lancet 398(10317):2160–2172, 2021.</li>
+      <li>U.S. Food and Drug Administration. <a href="https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss" class="text-accent-dark underline" target="_blank" rel="noopener">FDA's Concerns with Unapproved GLP-1 Drugs Used for Weight Loss</a>. Accessed 3 December 2026.</li>
+      <li>International Council for Harmonisation. <a href="https://www.ich.org/page/quality-guidelines" class="text-accent-dark underline" target="_blank" rel="noopener">Q2(R2) Validation of Analytical Procedures</a>. ICH Harmonised Guideline, 2023.</li>
+      <li>U.S. Food and Drug Administration. <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q6a-specifications-test-procedures-and-acceptance-criteria-new-drug-substances-and-new-drug-products" class="text-accent-dark underline" target="_blank" rel="noopener">Q6A Specifications: Test Procedures and Acceptance Criteria for New Drug Substances and New Drug Products</a>. Accessed 3 December 2026.</li>
+      <li>National Library of Medicine. <a href="https://pubchem.ncbi.nlm.nih.gov/compound/56843331" class="text-accent-dark underline" target="_blank" rel="noopener">Semaglutide — PubChem Compound Record</a>. Accessed 3 December 2026.</li>
+    </ol>
   </div>
 </section>
 
 <section class="section bg-primary py-16 text-center">
   <div class="container-wide mx-auto px-4">
-    <h2 class="text-white text-3xl mb-4">Ready to Source GLP-1 Peptides?</h2>
-    <p class="text-gray-300 max-w-xl mx-auto mb-8">Bulk pricing on all five metabolic peptides. COA, HPLC, and MS documentation with every order.</p>
+    <p class="text-white text-3xl mb-4">Source the Metabolic Panel With Its Paperwork</p>
+    <p class="text-gray-300 max-w-xl mx-auto mb-8">Thirteen SKUs, batch-specific COA, HPLC and MS data with every order. Quote requests answered with the documentation list attached.</p>
     <div class="flex justify-center gap-4 flex-wrap">
       <a href="/contact/" class="btn-primary text-lg group">Request Wholesale Quote <svg class="w-4 h-4 inline transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
-      <a href="/blog/peptide-quality-guide/" class="btn-outline text-white border-white/40 hover:bg-white/10 text-lg">Quality Guide →</a>
+      <a href="/blog/glp1-buyers-guide/" class="btn-outline text-white border-white/40 hover:bg-white/10 text-lg">GLP-1 Buyer's Guide →</a>
     </div>
   </div>
 </section>
