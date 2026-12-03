@@ -7,14 +7,14 @@ Started: 2026-12-03 (job setup)
 ## Next task
 
 ```text
-N01 — Metabolic pillar
+N02 — Semaglutide vs Tirzepatide vs Retatrutide
 ```
 
 ## Completion table
 
 | Task | Status | Date | Commit | Before/after audit |
 |---|---|---|---|---|
-| N01 | pending | — | — | — |
+| N01 | done | 2026-12-04 | 92290c5 | 721→3,651 words; 9→12 H2; 8 sources; 8 contextual links; build 103 pages; broken links 0; title 57; description 147 |
 | N02 | pending | — | — | — |
 | N03 | pending | — | — | — |
 | N04 | pending | — | — | — |
