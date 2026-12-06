@@ -3,6 +3,31 @@
  * 每条比较性事实在页面 sourceNote 中给出处；价格不在本文件内写死，一律走 src/data/pricing.ts。
  */
 
+export interface DeepSection {
+  heading: string;
+  paragraphs: string[];
+}
+
+export interface Scenario {
+  heading: string;
+  intro: string;
+  columns: string[];
+  rows: string[][];
+  closing: string;
+}
+
+export interface AuthorTake {
+  position: string;
+  reasoning: string;
+  disclosure: string;
+}
+
+export interface SourceRef {
+  label: string;
+  note: string;
+  url: string;
+}
+
 export interface Cluster {
   slug: string;
   h1: string;
@@ -15,6 +40,10 @@ export interface Cluster {
   faq: { q: string; a: string }[];
   products: { slug: string; label: string }[];
   sourceNote: string;
+  deepDive?: DeepSection[];
+  scenario?: Scenario;
+  authorTake?: AuthorTake;
+  sources?: SourceRef[];
 }
 
 export const CLUSTERS: Cluster[] = [
@@ -316,5 +345,135 @@ export const CLUSTERS: Cluster[] = [
     ],
     sourceNote:
       "Identity data and sequences as published on each product page and in the downloadable reference dataset. Mechanism descriptions follow published research on each peptide. Catalogue CAS/MW values are reproduced unchanged — including the flag on the thymosin β4 mass — so nothing is silently altered.",
+  },
+  {
+    slug: "semaglutide-vs-tirzepatide-vs-retatrutide",
+    h1: "Semaglutide vs Tirzepatide vs Retatrutide",
+    title: "Semaglutide vs Tirzepatide vs Retatrutide",
+    description:
+      "Compare single, dual and triple incretin agonism: receptor sets, linker chemistry, signalling bias and the identity data a 39-mer needs.",
+    intro:
+      "Semaglutide, tirzepatide and retatrutide are often presented as three generations of one idea. They are three receptor sets: one, two and three. The question is which set your assay can attribute, not which molecule has the longest list.",
+    columns: ["Parameter", "Semaglutide", "Tirzepatide", "Retatrutide"],
+    rows: [
+      ["Receptor set", "GLP-1R only", "GIPR + GLP-1R (GIPR-biased)", "GIPR + GLP-1R + GCGR"],
+      ["Residues / catalogue mass", "31 / ~4,113.6 Da", "39 / ~4,813.5 Da", "39 / ~4,845.5 Da"],
+      ["Albumin-binding linker", "C18 fatty diacid", "C20 fatty diacid", "C20 fatty diacid"],
+      ["Signalling note", "Single-receptor control; no GIP or glucagon arm", "cAMP-biased at GLP-1R, weaker β-arrestin recruitment", "Adds hepatic GCGR signalling to the dual backbone"],
+      ["Question it fits", "What does GLP-1R alone do here?", "What does adding GIPR change?", "What does adding GCGR change?"],
+      ["Standard kit", "10 mg × 10 vials", "10 mg × 10 vials", "10 mg × 10 vials"],
+    ],
+    guidance: [
+      {
+        title: "Start with the single-receptor tool",
+        text: "Semaglutide establishes assay sensitivity against a GLP-1R-only baseline, usually at the lowest kit cost in the set.",
+      },
+      {
+        title: "Add the dual agonist when GIPR is the variable",
+        text: "Tirzepatide needs a GIPR antagonist, GIPR-null model or pair-fed arm; otherwise the GIP signal is invisible.",
+      },
+      {
+        title: "Use the triple agonist with a GCGR control",
+        text: "Retatrutide fits hepatic glucose output or energy-expenditure work, paired with a GLP-1-only comparator.",
+      },
+    ],
+    faq: [
+      {
+        q: "Is retatrutide simply a stronger tirzepatide?",
+        a: "No. It adds GCGR agonism. Stronger depends on the readout; the rank order can reverse between cAMP and β-arrestin assays.",
+      },
+      {
+        q: "Why is tirzepatide described as GIPR-biased?",
+        a: "At clinically relevant exposures it occupies more GIPR than GLP-1R, and its GLP-1R signalling is cAMP-biased with weaker β-arrestin recruitment <a href='#source-4' class='text-accent-dark underline'>[4]</a>.",
+      },
+      {
+        q: "Can I compare EC50 values from different suppliers?",
+        a: "Not directly. Receptor density, cell line, buffer and standard change the number. Ask for the assay method and standard, not the value.",
+      },
+      {
+        q: "What identity data should accompany a 39-mer?",
+        a: "Intact ESI-MS mass, LC-MS/MS linker confirmation and peptide mapping when the 32 Da gap matters. HPLC purity alone does not establish sequence.",
+      },
+    ],
+    products: [
+      { slug: "semaglutide", label: "Semaglutide" },
+      { slug: "tirzepatide", label: "Tirzepatide" },
+      { slug: "retatrutide", label: "Retatrutide" },
+    ],
+    sourceNote:
+      "Catalogue sequences, masses and kit sizes are from each product page. Receptor pharmacology is cited in the text.",
+    deepDive: [
+      {
+        heading: "What the extra receptor actually changes",
+        paragraphs: [
+          'Semaglutide is a 31-residue GLP-1 analogue. Aib⁸ blocks DPP-4 cleavage, and a C18 fatty diacid at Lys²⁶ binds albumin, extending circulation to days <a href="#source-1" class="text-accent-dark underline">[1]</a><a href="#source-2" class="text-accent-dark underline">[2]</a>. That single-receptor profile is the cleanest control: a response is assigned to GLP-1R alone.',
+          'Tirzepatide is a 39-residue peptide on a GIP backbone with Aib² and Aib¹³ substitutions and a C20 linker <a href="#source-3" class="text-accent-dark underline">[3]</a>. It does not engage both equally. At efficacious exposures it occupies more GIPR than GLP-1R, and at GLP-1R it favours cAMP over β-arrestin recruitment <a href="#source-4" class="text-accent-dark underline">[4]</a>. cAMP and β-arrestin assays can therefore rank the same molecule differently.',
+          'Retatrutide adds glucagon-receptor agonism to a 39-residue dual backbone <a href="#source-5" class="text-accent-dark underline">[5]</a><a href="#source-6" class="text-accent-dark underline">[6]</a><a href="#source-7" class="text-accent-dark underline">[7]</a>. The GCGR arm brings hepatic glucose output and energy-expenditure signalling into any liver, adipose or whole-body calorimetry readout. A protocol that cannot separate that arm reads the triple agonist as a louder tirzepatide — the wrong conclusion.',
+        ],
+      },
+    ],
+    scenario: {
+      heading: "A worked selection case",
+      intro:
+        "A lab can fund three arms of a 12-week diet-induced obesity study: food intake, body composition and terminal hepatic glucose output. Shortlist: semaglutide, tirzepatide and retatrutide.",
+      columns: ["Option", "What it answers", "Constraint"],
+      rows: [
+        ["Semaglutide + vehicle", "Baseline GLP-1R effect with clean attribution", "Two arms; no GIP or glucagon signal"],
+        ["Add tirzepatide", "The incremental GIPR contribution", "Needs a GIPR antagonist or pair-fed control"],
+        ["Add retatrutide", "The incremental GCGR contribution", "Needs a GCGR control; liver readout changes with the appetite readout"],
+      ],
+      closing:
+        "The answer is vehicle, semaglutide and tirzepatide. The hepatic endpoint decides it: retatrutide would move liver glucose output and food intake at once, so neither change is attributable to one receptor. Retatrutide earns a slot only with a GCGR control and a separated hepatic readout.",
+    },
+    authorTake: {
+      position:
+        "Buy the receptor set your assay can attribute, not the longest list. For a first comparative study, semaglutide plus tirzepatide is the stronger pair; retatrutide is a third step, not a starting point.",
+      reasoning:
+        "The three differ by one receptor at a time, making them a useful series. A triple agonist without a GCGR control collapses three variables into one result. Documentation follows the same logic: 99% HPLC area does not prove an intact linker <a href='#source-8' class='text-accent-dark underline'>[8]</a>, and the 32 Da gap between tirzepatide and retatrutide makes nominal mass weak identity evidence.",
+      disclosure:
+        "PeptideSourceHub sells all three compounds. This recommendation favours a smaller first order, which is not the revenue-maximising answer.",
+    },
+    sources: [
+      {
+        label: "Lau et al., Semaglutide discovery",
+        note: "J Med Chem 58:7370–7380, 2015.",
+        url: "https://doi.org/10.1021/acs.jmedchem.5b00726",
+      },
+      {
+        label: "Knudsen & Lau, Liraglutide and semaglutide development",
+        note: "Front Endocrinol 10:155, 2019.",
+        url: "https://doi.org/10.3389/fendo.2019.00155",
+      },
+      {
+        label: "Coskun et al., LY3298176 dual GIP/GLP-1 agonist",
+        note: "Mol Metab 18:3–14, 2018.",
+        url: "https://doi.org/10.1016/j.molmet.2018.09.009",
+      },
+      {
+        label: "Willard et al., Tirzepatide biased dual agonism",
+        note: "JCI Insight 5(17):e140532, 2020.",
+        url: "https://doi.org/10.1172/jci.insight.140532",
+      },
+      {
+        label: "Coskun et al., LY3437943 triple agonist",
+        note: "Cell Metab 34:1234–1247, 2022.",
+        url: "https://doi.org/10.1016/j.cmet.2022.07.013",
+      },
+      {
+        label: "Jastreboff et al., Retatrutide phase 2 obesity trial",
+        note: "N Engl J Med 389:514–526, 2023.",
+        url: "https://doi.org/10.1056/NEJMoa2301972",
+      },
+      {
+        label: "Rosenstock et al., Retatrutide phase 2 diabetes trial",
+        note: "Lancet 402:529–544, 2023.",
+        url: "https://doi.org/10.1016/S0140-6736(23)01053-X",
+      },
+      {
+        label: "ICH, Q6A specifications",
+        note: "ICH Harmonised Guideline, 2022.",
+        url: "https://www.ich.org/page/q6a",
+      },
+    ],
   },
 ];

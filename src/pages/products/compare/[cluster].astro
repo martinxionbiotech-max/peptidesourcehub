@@ -60,7 +60,10 @@ const COMPARE_INDEX = [
   { slug: "selank-vs-semax", label: "Selank vs Semax" },
   { slug: "argireline-vs-snap-8", label: "Argireline vs SNAP-8" },
   { slug: "bpc-157-vs-tb-500", label: "BPC-157 vs TB-500" },
+  { slug: "semaglutide-vs-tirzepatide-vs-retatrutide", label: "Semaglutide vs Tirzepatide vs Retatrutide" },
 ];
+
+const isDeep = Boolean(c.deepDive?.length || c.scenario || c.authorTake || c.sources?.length);
 ---
 
 <PageLayout title={c.title} description={c.description} jsonLd={jsonLd}>
@@ -107,7 +110,82 @@ const COMPARE_INDEX = [
   </div>
 </section>
 
-<section class="section bg-surface">
+{c.deepDive?.map((section) => (
+  <section class="section bg-surface">
+    <div class="container-narrow mx-auto px-4">
+      {c.deepDive?.[0] === section && (
+        <figure class="max-w-4xl mx-auto mb-8">
+          <img
+            src="/images/pillar-cluster/incretin-receptor-tiers.svg"
+            alt="Abstract illustration of three membrane receptor clusters containing one, two and three coloured subunits, with increasing intracellular signal particles below them."
+            width="1600"
+            height="900"
+            loading="lazy"
+            class="w-full rounded-2xl border border-gray-200 bg-primary"
+          />
+        </figure>
+      )}
+      <h2 class="text-center mb-6">{section.heading}</h2>
+      <div class="max-w-3xl mx-auto space-y-4 text-gray-600">
+        {section.paragraphs.map((p) => <p set:html={p} />)}
+      </div>
+    </div>
+  </section>
+))}
+
+{c.scenario && (
+  <section class="section bg-white">
+    <div class="container-wide mx-auto px-4">
+      <h2 class="text-center mb-6">{c.scenario.heading}</h2>
+      <p class="max-w-3xl mx-auto text-gray-600 mb-6">{c.scenario.intro}</p>
+      <div class="max-w-4xl mx-auto overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+        <table class="w-full text-sm bg-white">
+          <thead>
+            <tr class="bg-gray-50 border-b-2 border-gray-200">
+              {c.scenario.columns.map((col) => (
+                <th class="text-left py-3 px-4 font-semibold text-primary">{col}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {c.scenario.rows.map((row, i) => (
+              <tr class={`border-b border-gray-100 ${i % 2 === 0 ? "bg-white" : "bg-gray-50/50"}`}>
+                {row.map((cell, j) => (
+                  <td class={j === 0 ? "py-3 px-4 font-semibold text-primary text-sm" : "py-3 px-4 text-gray-600 text-sm"}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="max-w-3xl mx-auto text-gray-600 mt-6">{c.scenario.closing}</p>
+    </div>
+  </section>
+)}
+
+{c.authorTake && (
+  <section class="section bg-surface">
+    <div class="container-narrow mx-auto px-4">
+      <h2 class="text-center mb-8">The Author's Take</h2>
+      <div class="card p-6 max-w-3xl mx-auto space-y-5">
+        <div>
+          <h3 class="font-bold text-primary mb-2">Position</h3>
+          <p class="text-gray-600">{c.authorTake.position}</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-primary mb-2">Reasoning</h3>
+          <p class="text-gray-600">{c.authorTake.reasoning}</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-primary mb-2">Disclosure</h3>
+          <p class="text-gray-600">{c.authorTake.disclosure}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+<section class={`section ${isDeep ? "bg-white" : "bg-surface"}`}>
   <div class="container-wide mx-auto px-4">
     <h2 class="text-center mb-8">How to choose between them</h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
@@ -121,9 +199,11 @@ const COMPARE_INDEX = [
   </div>
 </section>
 
-<section class="section bg-white">
+<section class={`section ${isDeep ? "bg-surface" : "bg-white"}`}>
   <div class="container-wide mx-auto px-4">
-    <h2 class="text-center mb-8">Products in this comparison</h2>
+    {isDeep
+      ? <h3 class="text-center mb-8">Products in this comparison</h3>
+      : <h2 class="text-center mb-8">Products in this comparison</h2>}
     <div class="max-w-3xl mx-auto overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
       <table class="w-full text-sm bg-white">
         <thead>
@@ -136,7 +216,9 @@ const COMPARE_INDEX = [
           {priced.map((p, i) => (
             <tr class={`border-b border-gray-100 ${i % 2 === 0 ? "bg-white" : "bg-gray-50/50"}`}>
               <td class="py-3 px-5 font-semibold text-primary"><a href={`/products/${p.slug}/`} class="hover:text-accent transition-colors">{p.label}</a></td>
-              <td class="py-3 px-5 text-gray-600 text-sm">{p.text}</td>
+              <td class="py-3 px-5 text-gray-600 text-sm">
+                {isDeep ? `US$${p.band.low}–${p.band.high}` : p.text}
+              </td>
             </tr>
           ))}
         </tbody>
@@ -148,7 +230,7 @@ const COMPARE_INDEX = [
   </div>
 </section>
 
-<section class="section bg-surface">
+<section class={`section ${isDeep ? "bg-white" : "bg-surface"}`}>
   <div class="container-narrow mx-auto px-4">
     <h2 class="text-center mb-8">FAQ</h2>
     <div class="space-y-3 max-w-3xl mx-auto">
@@ -162,6 +244,22 @@ const COMPARE_INDEX = [
   </div>
 </section>
 
+{c.sources?.length && (
+  <section class="section bg-surface">
+    <div class="container-narrow mx-auto px-4">
+      <h2 class="text-center mb-8">Sources</h2>
+      <ol class="max-w-3xl mx-auto space-y-3 text-sm text-gray-600 list-decimal pl-5">
+        {c.sources.map((src, i) => (
+          <li id={`source-${i + 1}`}>
+            <a href={src.url} class="text-accent-dark underline" target="_blank" rel="noopener">{src.label}</a>. {src.note}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}
+
+{!isDeep && (
 <section class="section bg-white">
   <div class="container-wide mx-auto px-4">
     <h2 class="text-center mb-6">Other comparisons</h2>
@@ -172,10 +270,13 @@ const COMPARE_INDEX = [
     </div>
   </div>
 </section>
+)}
 
 <section class="section bg-primary py-16 text-center">
   <div class="container-wide mx-auto px-4">
-    <h2 class="text-white text-3xl mb-4">Need a quote for this group?</h2>
+    {isDeep
+      ? <p class="text-white text-3xl mb-4">Need a quote for this group?</p>
+      : <h2 class="text-white text-3xl mb-4">Need a quote for this group?</h2>}
     <p class="text-gray-300 max-w-xl mx-auto mb-8">Component specifications, batch COAs and volume pricing for the whole cluster — quoted within one business day.</p>
     <div class="flex justify-center gap-4 flex-wrap">
       <a href="/contact/" class="btn-primary text-lg">Request a Quote</a>
