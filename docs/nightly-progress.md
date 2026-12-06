@@ -7,7 +7,7 @@ Started: 2026-12-03 (job setup)
 ## Next task
 
 ```text
-N02 — Semaglutide vs Tirzepatide vs Retatrutide
+N03 — Muscle/GH axis pillar
 ```
 
 ## Completion table
@@ -15,7 +15,7 @@ N02 — Semaglutide vs Tirzepatide vs Retatrutide
 | Task | Status | Date | Commit | Before/after audit |
 |---|---|---|---|---|
 | N01 | done | 2026-12-04 | 92290c5 | 721→3,651 words; 9→12 H2; 8 sources; 8 contextual links; build 103 pages; broken links 0; title 57; description 147 |
-| N02 | pending | — | — | — |
+| N02 | done | 2026-12-06 | a3102a2 | new page 0→900 words (nearest compare 683→900); 0→7 H2; 8 sources; 10 internal links; build 104 pages; broken 0; title 41; description 136 |
 | N03 | pending | — | — | — |
 | N04 | pending | — | — | — |
 | N05 | pending | — | — | — |
