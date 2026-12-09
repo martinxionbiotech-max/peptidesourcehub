@@ -7,7 +7,7 @@ Started: 2026-12-03 (job setup)
 ## Next task
 
 ```text
-N03 — Muscle/GH axis pillar
+N04 — HGH vs CJC-1295 vs Ipamorelin vs GHRP-6
 ```
 
 ## Completion table
@@ -16,7 +16,7 @@ N03 — Muscle/GH axis pillar
 |---|---|---|---|---|
 | N01 | done | 2026-12-04 | 92290c5 | 721→3,651 words; 9→12 H2; 8 sources; 8 contextual links; build 103 pages; broken links 0; title 57; description 147 |
 | N02 | done | 2026-12-06 | a3102a2 | new page 0→900 words (nearest compare 683→900); 0→7 H2; 8 sources; 10 internal links; build 104 pages; broken 0; title 41; description 136 |
-| N03 | pending | — | — | — |
+| N03 | done | 2026-12-09 | 9813017 | 604→3,799 words; 8→12 H2; 8 sources; 9 contextual links; build 104 pages; broken links 0; title 60; description 148; image 1600×900 with alt |
 | N04 | pending | — | — | — |
 | N05 | pending | — | — | — |
 | N06 | pending | — | — | — |
