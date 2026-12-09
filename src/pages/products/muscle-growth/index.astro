@@ -5,29 +5,49 @@ import RuoNotice from "../../../components/RuoNotice.astro";
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Wholesale Muscle Growth Peptide Kits — GH Secretagogue Research",
-  "description": "Factory-direct CJC-1295, Ipamorelin, GHRP-2, GHRP-6, PEG-MGF. ≥99% HPLC purity, tiered wholesale pricing, batch-traceable.",
+  "name": "Muscle Growth Peptides — GH-Axis Research Guide",
+  "description": "CJC-1295, ipamorelin, GHRP-2, GHRP-6, sermorelin, tesamorelin, HGH, IGF-1 LR3 and PEG-MGF mapped to the receptor node each one acts on.",
   "isPartOf": { "@type": "WebSite", "name": "Peptides Source Hub", "url": "https://peptidesourcehub.net" },
 };
 
 const products = [
-  ["CJC-1295 (DAC)","863288-34-0","3,649.2","Long-acting GHRH analogue — sustained GH pulse","2 mg × 10 vials","/products/cjc-1295-dac/"],
-  ["Ipamorelin","170851-70-4","711.9","Selective GHS-R agonist — minimal hunger signal","2 mg × 10 vials","/products/ipamorelin/"],
-  ["GHRP-2","158861-67-7","817.0","Potent ghrelin receptor agonist","5 mg × 10 vials","/products/ghrp-2/"],
-  ["GHRP-6","87616-84-0","873.0","Ghrelin mimetic — strong GH release","5 mg × 10 vials","/products/ghrp-6/"],
-  ["PEG-MGF","—","11,500","IGF-1 splice variant — muscle stem cell activation","1 mg × 10 vials","/products/peg-mgf/"],
-  ["CJC-1295 (no DAC)","863288-34-0","3,367.1","Short-acting GHRH — pulse-compatible","2 mg × 10 vials","/products/cjc-1295-no-dac/"],
-  ["Sermorelin", "86168-78-7", "3,357.9", "GHRH(1–29) — GHRH-receptor agonist reference peptide", "5 mg × 10 vials", "/products/sermorelin/"],
-  ["Tesamorelin", "218949-48-5", "5,136", "GHRH(1–44) analogue — stabilised GHRH-receptor agonist", "5 mg × 10 vials", "/products/tesamorelin/"],,
-  ["IGF-1 LR3","Per batch COA","—","Recombinant long R3 analogue — reduced IGFBP affinity for IGF-1R signalling research","0.1 mg × 10 vials","/products/igf-1-lr3/"]
+  ["CJC-1295 (DAC)","863288-34-0","3,649.2","Long-acting GHRH analogue — albumin-binding linker","2 mg × 10 vials","/products/cjc-1295-dac/"],
+  ["CJC-1295 (no DAC)","863288-34-0","3,367.1","Short-acting GHRH analogue — pulsatile exposure","2 mg × 10 vials","/products/cjc-1295-no-dac/"],
+  ["Sermorelin","86168-78-7","3,357.9","GHRH(1–29) reference agonist","5 mg × 10 vials","/products/sermorelin/"],
+  ["Tesamorelin","218949-48-5","5,136","GHRH(1–44) analogue — larger clinical comparator","5 mg × 10 vials","/products/tesamorelin/"],
+  ["Ipamorelin","170851-70-4","711.9","Selective GHS-R agonist — narrow ghrelin profile","2 mg × 10 vials","/products/ipamorelin/"],
+  ["GHRP-2","158861-67-7","817.0","Potent GHS-R agonist — sharp GH pulse","5 mg × 10 vials","/products/ghrp-2/"],
+  ["GHRP-6","87616-84-0","873.0","Ghrelin-receptor agonist — appetite readout","5 mg × 10 vials","/products/ghrp-6/"],
+  ["HGH","12629-01-5","22,125","Recombinant 191-aa somatropin — exogenous GH","100 IU kit (10 IU × 10 vials)","/products/hgh/"],
+  ["IGF-1 LR3","Per batch COA","—","Recombinant long R3 analogue — IGF-1R signalling","10 mg × 10 vials","/products/igf-1-lr3/"],
+  ["PEG-MGF","—","11,500","PEGylated IGF-1Ec E-domain — local repair research","1 mg × 10 vials","/products/peg-mgf/"]
 ];
 
-const combos = [
-  ["CJC-1295 + Ipamorelin","DAC-GHRH + selective GHS-R","Sustained GH elevation, low side-effect","GH secretagogue research"],
-  ["CJC-1295 (no DAC) + GHRP-2","Pulsed GHRH + strong GHS-R","Sharp GH pulse, post-exercise window","Pulsatile GH models"],
-  ["CJC-1295 + Ipamorelin + PEG-MGF","GH elevation + satellite cell","GH axis coverage + repair","Regeneration protocols"],
+const axis = [
+  ["Pituitary GHRH receptor", "CJC-1295 DAC/no DAC, sermorelin, tesamorelin", "GH release; cAMP in somatotrophs", "Somatostatin tone; anaesthesia"],
+  ["Pituitary ghrelin receptor", "Ipamorelin, GHRP-2, GHRP-6", "GH release; calcium flux; food intake", "ACTH and cortisol co-secretion"],
+  ["Exogenous GH", "HGH", "Serum GH; hepatic IGF-1", "Anti-drug antibodies; aggregation"],
+  ["Peripheral IGF-1 receptor", "IGF-1 LR3", "IGF-1R phosphorylation; AKT", "IGFBP binding; hypoglycaemia in models"],
+  ["Local IGF-1Ec", "PEG-MGF", "Myoblast proliferation; repair markers", "PEG interference in immunoassays"],
 ];
-const faqJson = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between CJC-1295 with DAC and without DAC?", "acceptedAnswer": {"@type": "Answer", "text": "CJC-1295 with DAC (Drug Affinity Complex) binds covalently to serum albumin, extending half-life from minutes to ~8 days. This provides sustained GHRH receptor activation. The no-DAC variant produces a shorter, more physiological GH pulse — preferred when pulsatile GH release is the research objective."}}, {"@type": "Question", "name": "Why pair CJC-1295 with Ipamorelin?", "acceptedAnswer": {"@type": "Answer", "text": "CJC-1295 amplifies the endogenous GHRH signal (the \"on\" switch). Ipamorelin suppresses somatostatin tone (the \"off\" switch) through selective ghrelin receptor agonism. Together they produce a larger net GH pulse than either peptide alone. This synergism is well-characterized in endocrinology literature."}}, {"@type": "Question", "name": "What distinguishes Ipamorelin from GHRP-2 and GHRP-6?", "acceptedAnswer": {"@type": "Answer", "text": "Selectivity. Ipamorelin is the most selective ghrelin receptor agonist of the three, producing minimal hunger signaling and cortisol elevation at research doses. GHRP-2 and GHRP-6 are more potent GH releasers but with broader receptor profiles."}}]};
+
+const release = [
+  ["CJC-1295 (DAC)", "GHRH-R", "Sustained, days", "Serial samples over 7–14 days", "GH AUC; IGF-1", "Linker mass; albumin-binding statement"],
+  ["CJC-1295 (no DAC)", "GHRH-R", "Pulsatile, minutes", "0–120 min after exposure", "GH peak; pulse amplitude", "Mass 3,367.1 Da; no linker"],
+  ["Sermorelin", "GHRH-R", "Short, minutes", "0–90 min", "GH release; cAMP", "GHRH(1–29) identity"],
+  ["Tesamorelin", "GHRH-R", "Short, modified", "0–120 min", "GH release; IGF-1", "44-residue identity; N-terminal modification"],
+  ["Ipamorelin", "GHS-R", "Sharp pulse", "0–60 min", "GH; ACTH; cortisol", "Purity; D-amino-acid content"],
+  ["GHRP-2", "GHS-R", "Sharp pulse", "0–60 min", "GH; appetite", "Purity; counter-ion"],
+  ["GHRP-6", "GHS-R", "Sharp pulse, longer", "0–90 min", "GH; food intake", "Purity; batch consistency"],
+];
+
+const faqJson = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+  {"@type": "Question", "name": "What is the difference between CJC-1295 with DAC and without DAC?", "acceptedAnswer": {"@type": "Answer", "text": "Both share a tetrasubstituted GHRH(1-29) backbone. The DAC form carries a maleimidopropionyl linker on the C-terminal lysine, which binds serum albumin covalently and extends exposure to days. The no-DAC form ends at the same lysine without the linker, so exposure is measured in minutes. The receptor is the same; the residence time is not."}},
+  {"@type": "Question", "name": "What distinguishes ipamorelin from GHRP-2 and GHRP-6?", "acceptedAnswer": {"@type": "Answer", "text": "Selectivity. Published comparative work in swine describes ipamorelin as a potent GH secretagogue with a narrower profile than GHRP-6, which also raises ACTH and cortisol in the same model. GHRP-2 is the more potent ghrelin-receptor agonist of the three. The right choice depends on whether the study measures GH alone or also measures adrenal and appetite endpoints."}},
+  {"@type": "Question", "name": "Is HGH the same as a growth hormone secretagogue?", "acceptedAnswer": {"@type": "Answer", "text": "No. HGH is recombinant 191-amino-acid somatropin; it acts directly on the GH receptor and bypasses the pituitary. A secretagogue asks the pituitary to release endogenous GH. The two produce different exposure patterns and different negative-feedback behaviour, so they are not interchangeable in a study design."}},
+  {"@type": "Question", "name": "How do IGF-1 LR3 and PEG-MGF differ?", "acceptedAnswer": {"@type": "Answer", "text": "IGF-1 LR3 is an 83-amino-acid recombinant analogue with reduced IGF-binding-protein affinity; it acts through the IGF-1 receptor. MGF is the IGF-1Ec splice variant with a 24-amino-acid E-domain insert, and PEG-MGF carries a PEG moiety that raises its mass to about 11,500 Da. One is a systemic IGF-1R tool; the other is a local splice-variant reagent."}},
+  {"@type": "Question", "name": "Can these peptides be used in humans or animals?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every SKU on this page is supplied for laboratory research only. It is not for human or veterinary use, diagnosis, treatment or compounding. The catalog does not support clinical supply, and nothing here should be represented as a medicine."}}
+]};
 const breadcrumbLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -41,8 +61,8 @@ const allJsonLd = [jsonLd, faqJson, breadcrumbLd];
 ---
 
 <PageLayout
-  title="Muscle Growth Peptides | Wholesale"
-  description="CJC-1295, Ipamorelin, GHRP-2, GHRP-6 and PEG-MGF for muscle and growth research: ≥99% HPLC purity, 10-vial kits, COA per batch, wholesale tiers."
+  title="Muscle Growth Peptides | GH-Axis Guide"
+  description="CJC-1295, ipamorelin, GHRP-2/6, sermorelin, tesamorelin, HGH and IGF-1 LR3 for GH-axis research: batch COAs, HPLC/MS data and wholesale kit pricing."
   jsonLd={allJsonLd}
 >
 <RuoNotice />
@@ -55,12 +75,12 @@ const allJsonLd = [jsonLd, faqJson, breadcrumbLd];
       <a href="/products/" class="text-gray-400 hover:text-white">Products</a><span class="text-gray-600">/</span>
       <span class="text-accent">Muscle Growth</span>
     </nav>
-    <h1 class="text-white text-3xl md:text-5xl">Muscle Growth Peptide Kits</h1>
-    <p class="text-xl text-gray-300 mt-4 max-w-2xl">GH secretagogue research — factory-direct, batch-traceable</p>
+    <h1 class="text-white text-3xl md:text-5xl">Muscle Growth Peptides: A GH-Axis Research Guide</h1>
+    <p class="text-xl text-gray-300 mt-4 max-w-2xl">Ten catalog SKUs across three receptor systems — each batch documented before it ships</p>
     <div class="mt-4">
       <a href="/download/product-list-price.pdf" download class="inline-flex items-center gap-2 bg-accent/20 hover:bg-accent/30 border border-accent/40 text-accent font-semibold px-5 py-2.5 rounded-xl text-sm transition-all duration-200 hover:-translate-y-0.5">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-        Product List & Price (PDF)
+        Product List &amp; Price (PDF)
         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
       </a>
     </div>
@@ -68,128 +88,280 @@ const allJsonLd = [jsonLd, faqJson, breadcrumbLd];
     <div class="card bg-gradient-to-br from-orange-50 to-white border-orange-200 mt-6 p-5">
       <h2 class="text-sm uppercase tracking-widest text-gray-400 mb-3">Key Statistics</h2>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-        <div><span class="block text-2xl font-bold text-primary">6</span><span class="text-xs text-gray-500">Core Molecules</span></div>
-        <div><span class="block text-2xl font-bold text-primary">~22,125</span><span class="text-xs text-gray-500">HGH MW (Da)</span></div>
-        <div><span class="block text-2xl font-bold text-primary">3</span><span class="text-xs text-gray-500">Kit Configs (100/150/200 IU)</span></div>
-        <div><span class="block text-2xl font-bold text-primary">10–30%</span><span class="text-xs text-gray-500">Bulk Discount Range</span></div>
+        <div><span class="block text-2xl font-bold text-primary">10</span><span class="text-xs text-gray-500">Catalog SKUs</span></div>
+        <div><span class="block text-2xl font-bold text-primary">3</span><span class="text-xs text-gray-500">Receptor Systems</span></div>
+        <div><span class="block text-2xl font-bold text-primary">22,125</span><span class="text-xs text-gray-500">HGH MW (Da)</span></div>
+        <div><span class="block text-2xl font-bold text-primary">1</span><span class="text-xs text-gray-500">COA per Batch</span></div>
       </div>
     </div>
 
+    <div class="max-w-4xl mx-auto mt-8">
+      <p class="text-lg text-gray-200">Muscle growth is a downstream description, not a mechanism. The peptides in this category act at three nodes: the pituitary GHRH receptor, the pituitary ghrelin receptor, and the IGF-1 receptor on peripheral tissue. Recombinant growth hormone itself bypasses the pituitary. Reading the catalog as one interchangeable family produces studies that cannot attribute their own results. This guide maps each SKU to its node, exposure pattern and the documentation to demand before the first vial is opened.</p>
+    </div>
+
+    <figure class="max-w-4xl mx-auto mt-8">
+      <img src="/images/pillar-cluster/gh-axis-pituitary-signal.webp" alt="Abstract teal and amber illustration of an anterior pituitary cell receiving two peptide signals and releasing growth hormone vesicles toward a distant liver form" width="1600" height="900" loading="lazy" class="rounded-2xl border border-white/10 w-full h-auto" />
+      <figcaption class="text-xs text-gray-400 mt-2 text-center">Concept illustration of pituitary signalling and downstream feedback. Not a product, batch or laboratory photograph.</figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="section bg-white">
   <div class="container-wide mx-auto px-4">
-    <div class="max-w-4xl">
-      <p class="text-lg text-gray-600">The GH secretagogue category covers peptides that stimulate growth hormone release through distinct pituitary pathways. CJC-1295 (with DAC) provides sustained GHRH receptor activation — ideal for chronic GH elevation protocols. Ipamorelin offers the most selective ghrelin receptor agonism in the category, minimizing off-target appetite signaling compared to GHRP-2 and GHRP-6. The CJC-1295/Ipamorelin combination is our most frequently ordered pair in this category.</p>
-      <div class="flex flex-wrap gap-3 mt-6">
-        <a href="/contact/" class="btn-primary group">Get a Quote <svg class="w-4 h-4 inline transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
-      </div>
+    <h2 class="text-center mb-4">The GH Axis Is Three Systems, Not One</h2>
+    <p class="text-gray-600 text-center max-w-3xl mx-auto mb-8">Growth hormone release is a two-signal system with a brake. GHRH neurons in the arcuate nucleus stimulate somatotrophs through the GHRH receptor; somatostatin neurons inhibit the same cells; ghrelin, produced mainly in the stomach, activates a separate G protein-coupled receptor. The somatotroph integrates all three inputs into a pulse.</p>
+    <div class="max-w-5xl mx-auto overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+      <table class="w-full text-sm bg-white">
+        <thead>
+          <tr class="bg-gray-50 border-b-2 border-gray-200">
+            <th class="text-left py-3 px-5 font-semibold text-primary">Axis node</th>
+            <th class="text-left py-3 px-4 font-semibold text-primary">Catalog tool</th>
+            <th class="text-left py-3 px-4 font-semibold text-primary">Immediate readout</th>
+            <th class="text-left py-3 px-5 font-semibold text-primary">Main confounder</th>
+          </tr>
+        </thead>
+        <tbody>
+          {axis.map((a,i) => (
+            <tr class={`border-b border-gray-100 ${i%2===0?'bg-white':'bg-gray-50/50'}`}>
+              <td class="py-3 px-5 font-medium text-primary">{a[0]}</td>
+              <td class="py-3 px-4 text-gray-600 text-sm">{a[1]}</td>
+              <td class="py-3 px-4 text-gray-600 text-sm">{a[2]}</td>
+              <td class="py-3 px-4 text-gray-600 text-sm">{a[3]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="max-w-4xl mx-auto mt-6 text-gray-600 space-y-4">
+      <p>The ghrelin receptor was cloned in 1996, before its natural ligand was identified, so the older literature calls the synthetic ligands growth hormone-releasing peptides [3][4]. GHRP-6, characterised in 1984, remains a useful comparator because so much baseline pharmacology exists for it [5].</p>
+      <p>The second system is hepatic. Pituitary GH binds the GH receptor on hepatocytes and drives IGF-1 production; IGF-1 then acts through the IGF-1 receptor on muscle, bone and connective tissue. A study that measures IGF-1 is measuring the downstream amplifier, not the pituitary pulse. Recombinant HGH sits above that step; IGF-1 LR3 sits below it and bypasses both pituitary and liver.</p>
+      <p>The third system is local. Muscle expresses an IGF-1 splice variant, IGF-1Ec, with a 24-amino-acid E-domain insert; the peptide form is usually called MGF. It acts near the fibre that produces it, which is why a systemic IGF-1 assay can miss it. PEG-MGF adds a PEG moiety that changes mass, residence and analytical behaviour [6].</p>
     </div>
   </div>
 </section>
 
-<section class="section dot-pattern">
+<section class="section bg-surface">
   <div class="container-wide mx-auto px-4">
-    <h2 class="text-center mb-10">Product Specifications</h2>
+    <h2 class="text-center mb-4">The GHRH-Receptor Series: Same Backbone, Different Clock</h2>
+    <p class="text-gray-600 text-center max-w-3xl mx-auto mb-8">Four catalog entries activate the same receptor. Their difference is not receptor preference; it is how long the receptor stays occupied. That makes the series a lesson in reading a peptide by its modification, not its name.</p>
+    <div class="max-w-4xl mx-auto text-gray-600 space-y-4">
+      <p>GHRH is a 44-amino-acid hypothalamic peptide. The first 29 residues retain full receptor activity, and sermorelin is exactly that fragment, amidated at the C-terminus. It is the reference agonist: unmodified, short-acting and easy to compare against published GHRH pharmacology. A laboratory that needs a clean positive control should start here, because there is no linker or non-natural residue to explain in the methods section.</p>
+      <p>CJC-1295 uses a tetrasubstituted GHRH(1–29) backbone — D-Ala at position 2, Gln at 8, Ala at 15 and Leu at 27 — that resists enzymatic degradation. The no-DAC form ends with a C-terminal lysine amide and behaves as a short-acting analogue. The DAC form carries a maleimidopropionyl group on that lysine; the maleimide reacts with cysteine-34 of serum albumin, creating a covalent peptide-albumin conjugate. Jetté and colleagues described the chemistry and the prolonged pituitary response in rats, and the exposure difference is measured in days rather than minutes [1].</p>
+      <p>The two CJC forms share CAS 863288-34-0, the most useful documentation trap in this category. A certificate that lists only the CAS cannot tell a buyer which form is in the vial. The masses separate them: 3,367.1 Da for the no-DAC peptide and 3,649.2 Da for the DAC form, a difference of 282.1 Da consistent with the maleimidopropionyl linker. A supplier who reports one mass for both line items has mixed the lots or copied a template.</p>
+      <p>Tesamorelin is the outlier: a 44-residue GHRH analogue with an N-terminal modification and a mass of about 5,136 Da, roughly 1.8 kDa larger than sermorelin. Its clinical development history makes it a common comparator [7], not a drop-in substitute for CJC-1295. A buyer who orders tesamorelin because it is "the approved one" and samples at CJC-1295 timepoints will miss the exposure difference the study was built to detect.</p>
+    </div>
+    <p class="text-gray-500 text-sm mt-6 text-center max-w-3xl mx-auto">The direct comparison of the two CJC forms, including masses and sampling implications, is in the <a href="/products/compare/cjc-1295-dac-vs-no-dac/" class="text-accent-dark underline">CJC-1295 DAC vs no-DAC comparison</a>.</p>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container-wide mx-auto px-4">
+    <h2 class="text-center mb-4">The Ghrelin-Receptor Series: Selectivity Is the Variable</h2>
+    <p class="text-gray-600 text-center max-w-3xl mx-auto mb-8">Ipamorelin, GHRP-2 and GHRP-6 all activate GHS-R1a. The useful question is not which one is strongest; it is which one adds a second signal that your readout will confuse with the first.</p>
+    <div class="max-w-4xl mx-auto text-gray-600 space-y-4">
+      <p>GHS-R1a is a Gq/11-coupled receptor. Activation raises intracellular calcium and drives GH vesicle release, and the receptor also recruits β-arrestin, which raises the possibility of signalling bias between ligands. A calcium-mobilisation assay and a GH-release assay answer different questions: the first shows receptor engagement, the second shows that the somatotroph responded.</p>
+      <p>Ipamorelin is the selectivity argument in pentapeptide form: Aib-His-D-2-Nal-D-Phe-Lys-NH₂. The N-terminal Aib and the D-2-Nal at position 3 make it resistant to peptidases and narrow its receptor profile. Raun and colleagues compared it with GHRP-6 in conscious swine and described it as the first selective GH secretagogue: GH release was preserved, while the ACTH and cortisol response seen with GHRP-6 was not [2]. That is model-specific, but it is why ipamorelin is the default when the study wants GH without an adrenal readout.</p>
+      <p>GHRP-2 is a hexapeptide with D-Ala at position 1 and D-2-Nal at position 2. It is the more potent ghrelin-receptor agonist of the three in most published comparisons and produces a sharper GH pulse. GHRP-6 is the older hexapeptide, His-D-Trp-Ala-Trp-D-Phe-Lys-NH₂, with a broader footprint that includes a reliable increase in food intake in animal models. That appetite effect is not an impurity; it is a ghrelin-receptor readout. A study that measures neither GH nor intake should not pay for the broader profile.</p>
+      <p>Pairing a GHRH analogue with a ghrelin-receptor agonist is common because both receptors sit on the same cell and feed the same release machinery. A blend fixes the ratio at the fill line, which is convenient for a kit but bad for an exposure-response arm. Separate vials let the study vary one input at a time; a blend gives one combined exposure and a documentation problem, because each component needs its own identity and ratio assay. The <a href="/products/compare/ghrp-family/" class="text-accent-dark underline">GHRP family comparison</a> lays out the published differences, and the <a href="/products/cjc-ipamorelin-blend/" class="text-accent-dark underline">CJC-1295 + ipamorelin blend page</a> covers the ratio question.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-surface">
+  <div class="container-wide mx-auto px-4">
+    <h2 class="text-center mb-4">The IGF-1 and MGF Branch: Downstream, and Easy to Misread</h2>
+    <p class="text-gray-600 text-center max-w-3xl mx-auto mb-8">Three catalog entries sit below the pituitary: HGH, IGF-1 LR3 and PEG-MGF. They are related by the IGF-1 axis and separated by almost everything that matters in an assay.</p>
+    <div class="max-w-4xl mx-auto text-gray-600 space-y-4">
+      <p>HGH is recombinant somatropin: 191 amino acids, about 22,125 Da, with two disulfide bonds. It binds the GH receptor directly and drives hepatic IGF-1 production. A study that uses HGH and measures IGF-1 is measuring an amplified downstream signal; a study that measures GH is measuring the exogenous protein. The distinction is easy to lose when a buyer treats "GH" and "GH secretagogue" as search synonyms.</p>
+      <p>IGF-1 LR3 is an 83-amino-acid recombinant analogue. The "long R3" name refers to a 13-residue N-terminal extension and an arginine substitution at position 3, changes that reduce affinity for IGF-binding proteins and extend residence relative to native IGF-1. It acts through the IGF-1 receptor, so the relevant readouts are receptor phosphorylation, AKT activation or downstream transcription, not pituitary GH release. The catalog specifies ≥95% purity by HPLC for this recombinant protein, lower than the ≥99% figure for synthetic peptides; recombinant proteins carry host-cell proteins and aggregates that reversed-phase HPLC may not resolve.</p>
+      <p>PEG-MGF is the local branch. The IGF-1Ec splice variant inserts a 24-amino-acid E-domain into the IGF-1 sequence, and the peptide is thought to act as a local repair signal after mechanical loading [6]. PEGylation raises the mass to about 11,500 Da and changes circulation time, but it also changes the analytics. A PEGylated peptide runs anomalously on SDS-PAGE, and PEG can interfere with immunoassays validated for the unmodified sequence. Size-exclusion chromatography with multi-angle light scattering, or mass spectrometry with a deconvoluted PEG distribution, is a better identity check than a single band on a gel.</p>
+      <p>IGF-1 LR3 and PEG-MGF should not be swapped because both are "IGF-1." One is a systemic receptor agonist; the other is a locally acting splice variant with a polymer attached. A study that measures IGF-1R phosphorylation after IGF-1 LR3 and then repeats it with PEG-MGF is testing a different molecule, mass and receptor context. The <a href="/products/compare/" class="text-accent-dark underline">comparison hub</a> keeps published head-to-head pairs separate from pairs that only share a name.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container-wide mx-auto px-4">
+    <h2 class="text-center mb-4">Product Specifications and Batch Documentation</h2>
+    <p class="text-gray-600 text-center max-w-3xl mx-auto mb-8">CAS number and molecular weight are identity anchors, not quality claims. The specification table is the catalog baseline; the batch record is what tells you whether a specific vial matches it.</p>
     <div class="max-w-5xl mx-auto overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
       <table class="w-full text-sm bg-white">
-        <thead><tr class="bg-gray-50 border-b-2 border-gray-200"><th class="text-left py-3 px-5 font-semibold text-primary">Product</th><th class="text-left py-3 px-4 font-semibold text-primary">CAS</th><th class="text-left py-3 px-4 font-semibold text-primary">MW (Da)</th><th class="text-left py-3 px-4 font-semibold text-primary">Research Context</th><th class="text-left py-3 px-5 font-semibold text-primary">Std. Configuration</th></tr></thead>
+        <thead>
+          <tr class="bg-gray-50 border-b-2 border-gray-200">
+            <th class="text-left py-3 px-5 font-semibold text-primary">Product</th>
+            <th class="text-left py-3 px-4 font-semibold text-primary">CAS</th>
+            <th class="text-left py-3 px-4 font-semibold text-primary">MW (Da)</th>
+            <th class="text-left py-3 px-4 font-semibold text-primary">Research Context</th>
+            <th class="text-left py-3 px-5 font-semibold text-primary">Std. Configuration</th>
+          </tr>
+        </thead>
         <tbody>
           {products.map((p,i)=>(<tr class={`border-b border-gray-100 ${i%2===0?'bg-white':'bg-gray-50/50'} hover:bg-accent/5`}><td class="py-3 px-5 font-semibold text-primary"><a href={p[5]} class="hover:text-accent transition-colors">{p[0]}</a></td><td class="py-3 px-4 text-gray-600 text-xs font-mono">{p[1]}</td><td class="py-3 px-4 text-gray-600">{p[2]}</td><td class="py-3 px-4 text-gray-600 text-sm">{p[3]}</td><td class="py-3 px-5 font-medium text-accent-dark">{p[4]}</td></tr>))}
         </tbody>
       </table>
     </div>
-  </div>
-</section>
-
-<section class="section bg-surface">
-  <div class="container-wide mx-auto px-4">
-    <h2 class="text-center mb-10">Protocol Combinations</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-      {combos.map(([title,peps,mech,use]) => (
-        <div class="card p-6 text-center">
-          <div class="text-3xl mb-3">💪</div>
-          <h3 class="font-bold">{title}</h3>
-          <p class="text-accent-dark text-sm font-mono my-2">{peps}</p>
-          <p class="text-gray-500 text-xs">{mech}</p>
-          <p class="text-gray-400 text-xs mt-1">{use}</p>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
-
-<section class="section bg-white">
-  <div class="container-narrow mx-auto px-4">
-    <h2 class="text-center mb-10">FAQ</h2>
-    <div class="space-y-3 max-w-3xl mx-auto">
-      <details class="card group cursor-pointer"><summary class="font-semibold text-primary hover:text-accent">What is the difference between CJC-1295 with DAC and without DAC?</summary><p class="mt-3 text-gray-600 text-sm">CJC-1295 with DAC (Drug Affinity Complex) binds covalently to serum albumin, extending half-life from minutes to ~8 days. This provides sustained GHRH receptor activation. The no-DAC variant produces a shorter, more physiological GH pulse — preferred when pulsatile GH release is the research objective.</p></details>
-      <details class="card group cursor-pointer"><summary class="font-semibold text-primary hover:text-accent">Why pair CJC-1295 with Ipamorelin?</summary><p class="mt-3 text-gray-600 text-sm">CJC-1295 amplifies the endogenous GHRH signal (the "on" switch). Ipamorelin suppresses somatostatin tone (the "off" switch) through selective ghrelin receptor agonism. Together they produce a larger net GH pulse than either peptide alone. This synergism is well-characterized in endocrinology literature.</p></details>
-      <details class="card group cursor-pointer"><summary class="font-semibold text-primary hover:text-accent">What distinguishes Ipamorelin from GHRP-2 and GHRP-6?</summary><p class="mt-3 text-gray-600 text-sm">Selectivity. Ipamorelin is the most selective ghrelin receptor agonist of the three, producing minimal hunger signaling and cortisol elevation at research doses. GHRP-2 and GHRP-6 are more potent GH releasers but with broader receptor profiles.</p></details>
+    <p class="text-gray-500 text-sm mt-4 text-center">Synthetic peptides: ≥99% by HPLC · HGH: ≥99% · IGF-1 LR3: ≥95% (recombinant) · Lyophilized powder · COA included · Store at 2–8°C unless stated · Protect from light</p>
+    <div class="max-w-4xl mx-auto mt-6 text-gray-600 space-y-4">
+      <p>HPLC purity is an area-percent measurement at 214 nm, where the peptide bond absorbs. It reports the fraction of integrated UV peak area belonging to the target peak. It is not mass balance, and a poorly resolved method can flatter the number. ICH Q2(R2) sets out the validation characteristics that make a method fit for purpose: specificity, accuracy, precision, linearity, range and robustness [8]. A certificate without column, gradient and wavelength gives a result without a method. The <a href="/blog/peptide-purity-hplc-explained/" class="text-accent-dark underline">HPLC explainer</a> shows how integration choices change the number.</p>
+      <p>Mass spectrometry answers a different question: is the dominant mass the one the sequence predicts? For CJC-1295 (no DAC) the catalog value is 3,367.1 Da; for the DAC form it is 3,649.2 Da; for sermorelin 3,357.9 Da. A deconvoluted spectrum should land at the expected value within the method's tolerance, and adducts should be annotated rather than hidden. A pass/fail certificate that omits the raw spectrum removes the buyer's ability to tell an adduct from a deletion. The <a href="/quality-and-testing/coa-verification/" class="text-accent-dark underline">COA verification walkthrough</a> shows which fields to reconcile against the vial label.</p>
+      <p>Recombinant proteins need a different panel. HGH and IGF-1 LR3 are produced in a host cell, so the impurity profile includes host-cell proteins, DNA and aggregates that reversed-phase HPLC may not see. Read a recombinant purity figure alongside the expression system and any aggregate assay the supplier provides. For HGH, the IU is a bioassay-defined unit, and the nominal conversion is about 1 mg to 3 IU. A 100 IU kit is roughly 33 mg of somatropin across ten vials, not 100 mg.</p>
+      <p>Peptide content is the third number. A vial can be 99% pure and still contain water, acetate or trifluoroacetate; for cell work the counter-ion matters. Ask whether the batch is an acetate or TFA salt and whether residual TFA was measured. Batch number, fill weight and retest date belong on the same certificate as the purity result. Our <a href="/blog/peptide-quality-guide/" class="text-accent-dark underline">guide to reading a peptide COA</a> and the <a href="/blog/batch-consistency-and-retest-policy/" class="text-accent-dark underline">batch consistency policy</a> explain how those fields are assigned and checked.</p>
     </div>
   </div>
 </section>
 
 <section class="section bg-surface">
   <div class="container-wide mx-auto px-4">
-    <h2 class="text-center mb-4">Selecting a GH-Axis SKU</h2>
-    <p class="text-gray-600 text-center max-w-3xl mx-auto mb-8">GH secretagogues differ less by headline potency than by release profile and receptor selectivity. The table starts from the exposure pattern a study needs, because that choice drives the comparator, the sampling interval and the analytics worth insisting on.</p>
+    <h2 class="text-center mb-4">Release Profile Is the Study Variable</h2>
+    <p class="text-gray-600 text-center max-w-3xl mx-auto mb-8">The same receptor can produce a sustained signal or a pulse depending on the molecule. The sampling schedule has to be chosen with that in mind, not borrowed from a different SKU.</p>
     <div class="max-w-5xl mx-auto overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
       <table class="w-full text-sm bg-white">
         <thead>
           <tr class="bg-gray-50 border-b-2 border-gray-200">
-            <th class="text-left py-3 px-5 font-semibold text-primary">Exposure pattern</th>
-            <th class="text-left py-3 px-4 font-semibold text-primary">Catalog SKU</th>
-            <th class="text-left py-3 px-4 font-semibold text-primary">Profile</th>
-            <th class="text-left py-3 px-5 font-semibold text-primary">Analytical check</th>
+            <th class="text-left py-3 px-5 font-semibold text-primary">Molecule</th>
+            <th class="text-left py-3 px-4 font-semibold text-primary">Node</th>
+            <th class="text-left py-3 px-4 font-semibold text-primary">Exposure shape</th>
+            <th class="text-left py-3 px-4 font-semibold text-primary">Sampling window</th>
+            <th class="text-left py-3 px-4 font-semibold text-primary">Primary readout</th>
+            <th class="text-left py-3 px-5 font-semibold text-primary">Documentation focus</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="border-b border-gray-100 bg-white"><td class="py-3 px-5 font-medium text-primary">Sustained GHRH-receptor activation</td><td class="py-3 px-4 text-gray-600 text-sm">CJC-1295 (DAC)</td><td class="py-3 px-4 text-gray-600 text-sm">Albumin-binding, long-acting</td><td class="py-3 px-4 text-gray-600 text-sm">Mass confirms the DAC modification</td></tr>
-          <tr class="border-b border-gray-100 bg-gray-50/50"><td class="py-3 px-5 font-medium text-primary">Pulsatile GHRH release</td><td class="py-3 px-4 text-gray-600 text-sm">CJC-1295 (no DAC)</td><td class="py-3 px-4 text-gray-600 text-sm">Short-acting</td><td class="py-3 px-4 text-gray-600 text-sm">Distinguish from the DAC form</td></tr>
-          <tr class="border-b border-gray-100 bg-white"><td class="py-3 px-5 font-medium text-primary">Selective GHS-R agonism</td><td class="py-3 px-4 text-gray-600 text-sm">Ipamorelin</td><td class="py-3 px-4 text-gray-600 text-sm">Narrow ghrelin-receptor profile</td><td class="py-3 px-4 text-gray-600 text-sm">Purity and identity</td></tr>
-          <tr class="border-b border-gray-100 bg-gray-50/50"><td class="py-3 px-5 font-medium text-primary">Broad ghrelin agonism comparator</td><td class="py-3 px-4 text-gray-600 text-sm">GHRP-2 or GHRP-6</td><td class="py-3 px-4 text-gray-600 text-sm">Potent, wider receptor profile</td><td class="py-3 px-4 text-gray-600 text-sm">One COA per lot</td></tr>
-          <tr class="border-b border-gray-100 bg-white"><td class="py-3 px-5 font-medium text-primary">Local IGF-1 splice-variant work</td><td class="py-3 px-4 text-gray-600 text-sm">PEG-MGF</td><td class="py-3 px-4 text-gray-600 text-sm">PEGylated, 11,500 Da</td><td class="py-3 px-4 text-gray-600 text-sm">PEG load confirmed by MS</td></tr>
+          {release.map((r,i) => (
+            <tr class={`border-b border-gray-100 ${i%2===0?'bg-white':'bg-gray-50/50'}`}>
+              <td class="py-3 px-5 font-medium text-primary">{r[0]}</td>
+              <td class="py-3 px-4 text-gray-600 text-sm">{r[1]}</td>
+              <td class="py-3 px-4 text-gray-600 text-sm">{r[2]}</td>
+              <td class="py-3 px-4 text-gray-600 text-sm">{r[3]}</td>
+              <td class="py-3 px-4 text-gray-600 text-sm">{r[4]}</td>
+              <td class="py-3 px-4 text-gray-600 text-sm">{r[5]}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
-    <p class="text-gray-500 text-sm mt-4 text-center max-w-3xl mx-auto">Sermorelin and Tesamorelin extend the GHRH-receptor series, while IGF-1 LR3 acts on the IGF-1 receptor; none of them is interchangeable with the ghrelin-receptor agonists in a protocol design.</p>
+    <div class="max-w-4xl mx-auto mt-6 text-gray-600 space-y-4">
+      <p>GH secretion is pulsatile in every species in which it has been measured carefully. A single terminal sample tells you the concentration at one moment; it cannot distinguish a larger pulse from a longer one, and it cannot separate a drug effect from the animal's endogenous rhythm. Serial sampling over a defined window is the minimum for a release comparison. The window differs by molecule: minutes for sermorelin and the no-DAC CJC form, hours for ipamorelin and GHRP-2, days for the DAC form. A study that uses the same 0–120 minute window for all three will report the DAC arm as flat.</p>
+      <p>Anaesthesia is a confounder in rodent sampling. Many anaesthetics suppress somatostatin tone and alter GH baseline, so a comparison between an anaesthetised and an awake cohort is not a comparison of molecules. The sampling route, time of day and interval since the last exposure belong in the methods section alongside the SKU. In vitro work has its own version: a pituitary cell line may express the GHRH receptor at a different density than primary somatotrophs, and a calcium assay may saturate before a GH ELISA does. The right positive control is the reference agonist for that receptor, not a molecule from the other branch.</p>
+    </div>
   </div>
 </section>
 
 <section class="section bg-white">
-  <div class="container-narrow mx-auto px-4">
-    <h2 class="text-center mb-8">How to Evaluate a Quote in This Category</h2>
-    <div class="card p-6 max-w-3xl mx-auto">
-      <p class="text-gray-600">GHRH analogues are amidated at the C-terminus, and a supplier that cannot show that in the mass spectrum has not demonstrated the molecule you ordered. Ask for:</p>
-      <ul class="mt-4 space-y-2 text-sm text-gray-600 list-disc pl-5">
-          <li><span class="font-medium text-primary">COA</span> — batch-specific and legible</li>
-          <li><span class="font-medium text-primary">HPLC</span> — chromatogram with integration shown</li>
-          <li><span class="font-medium text-primary">MS</span> — mass matching the modified sequence, including the DAC group on CJC-1295 (DAC) and the PEG load on PEG-MGF</li>
-          <li><span class="font-medium text-primary">Batch number</span> — matching the vials</li>
-          <li><span class="font-medium text-primary">Retest date</span> — printed, not promised</li>
-      </ul>
-      <p class="mt-4 text-sm text-gray-500">For GHRP-2 and GHRP-6, ask for a separate COA per lot if you intend to compare them. A quote that cannot name the batch is a quote for a category, not a product.</p>
+  <div class="container-wide mx-auto px-4">
+    <h2 class="text-center mb-4">A Worked Sourcing Case: Twelve-Week Pulsatility Study</h2>
+    <p class="text-gray-600 text-center max-w-3xl mx-auto mb-8">A composite planning case, assembled from common quote patterns rather than a customer record. The numbers are illustrative; the decision logic is the part worth copying.</p>
+    <div class="max-w-4xl mx-auto text-gray-600 space-y-4">
+      <p>An endocrine research group planned a twelve-week comparison of sustained and pulsatile GHRH exposure in a rodent model. The primary endpoint was GH area under the curve, with pituitary GH mRNA and serum IGF-1 as secondary endpoints. Food intake was not an endpoint. The group had budget for four arms and a vehicle, eight animals per arm, and two sampling cohorts so that no animal was bled more than the protocol allowed.</p>
+      <p>The first quote listed nine kits: both CJC forms, sermorelin, ipamorelin, GHRP-2, GHRP-6, IGF-1 LR3, PEG-MGF and a blend. It was a catalog dump, not a study design. The group cut the list to what the endpoints could distinguish. GHRP-6 and GHRP-2 were removed because there was no appetite or adrenal readout. IGF-1 LR3 and PEG-MGF were deferred because the primary endpoint was GH, not IGF-1R signalling. The blend was removed because a fixed ratio would have prevented an exposure-response comparison between the two GHRH forms.</p>
+      <p>The revised order was six kits: two of CJC-1295 (no DAC), two of CJC-1295 (DAC), one of ipamorelin and one of sermorelin as the reference agonist. The protocol office calculated the working volume per session; procurement converted it into vials with 15% overage for reconstitution loss and repeats. The quote came in about 22% below the first version, not because the unit price changed, but because the study stopped buying SKUs it could not interpret.</p>
+    </div>
+    <div class="max-w-5xl mx-auto mt-6 overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+      <table class="w-full text-sm bg-white">
+        <thead>
+          <tr class="bg-gray-50 border-b-2 border-gray-200">
+            <th class="text-left py-3 px-5 font-semibold text-primary">Decision</th>
+            <th class="text-left py-3 px-4 font-semibold text-primary">Options considered</th>
+            <th class="text-left py-3 px-4 font-semibold text-primary">Choice</th>
+            <th class="text-left py-3 px-5 font-semibold text-primary">Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-gray-100"><td class="py-3 px-5 font-medium text-primary">Axis node</td><td class="py-3 px-4 text-gray-600 text-sm">GHRH-R, GHS-R, IGF-1R</td><td class="py-3 px-4 text-gray-600 text-sm">GHRH-R plus one GHS-R arm</td><td class="py-3 px-4 text-gray-600 text-sm">GH AUC was the primary endpoint</td></tr>
+          <tr class="border-b border-gray-100 bg-gray-50/50"><td class="py-3 px-5 font-medium text-primary">CJC form</td><td class="py-3 px-4 text-gray-600 text-sm">DAC, no DAC, both</td><td class="py-3 px-4 text-gray-600 text-sm">Both, separate arms</td><td class="py-3 px-4 text-gray-600 text-sm">Exposure shape was the study variable</td></tr>
+          <tr class="border-b border-gray-100"><td class="py-3 px-5 font-medium text-primary">GHRP family</td><td class="py-3 px-4 text-gray-600 text-sm">GHRP-2, GHRP-6, ipamorelin</td><td class="py-3 px-4 text-gray-600 text-sm">Ipamorelin only</td><td class="py-3 px-4 text-gray-600 text-sm">No appetite or adrenal endpoint</td></tr>
+          <tr class="border-b border-gray-100 bg-gray-50/50"><td class="py-3 px-5 font-medium text-primary">IGF-1 branch</td><td class="py-3 px-4 text-gray-600 text-sm">IGF-1 LR3, PEG-MGF, neither</td><td class="py-3 px-4 text-gray-600 text-sm">Neither at outset</td><td class="py-3 px-4 text-gray-600 text-sm">No IGF-1R or local repair readout</td></tr>
+          <tr><td class="py-3 px-5 font-medium text-primary">Documentation</td><td class="py-3 px-4 text-gray-600 text-sm">CAS-only COA, mass plus linker</td><td class="py-3 px-4 text-gray-600 text-sm">Mass plus linker statement</td><td class="py-3 px-4 text-gray-600 text-sm">Both CJC forms share CAS 863288-34-0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="max-w-4xl mx-auto mt-6 text-gray-600 space-y-4">
+      <p>The documentation step is where the case became useful. Supplier A sent one certificate covering "CJC-1295" with a single mass of 3,367.1 Da for both line items. The group asked for the DAC lot's certificate and received a template with the same mass. That is not a paperwork inconvenience; it means the buyer cannot prove which molecule is in the vial. Supplier B provided separate lot numbers, masses of 3,367.1 Da and 3,649.2 Da, and an annotated mass spectrum showing the linker. The order moved at a slightly higher unit price, which was still cheaper than repeating the study.</p>
+      <p>The second trap was kit sizing. The standard CJC kit is 2 mg × 10 vials, and the group initially assumed one kit per arm. The protocol's working volume pushed the order to two kits per CJC arm. Comparing price per kit without comparing sessions per kit is comparing packaging, not cost.</p>
     </div>
   </div>
 </section>
 
 <section class="section bg-surface">
   <div class="container-narrow mx-auto px-4">
-    <h2 class="text-center mb-8">Where This Category Does Not Fit</h2>
-    <div class="card p-6 max-w-3xl mx-auto bg-gradient-to-br from-amber-50 to-white border-amber-200">
-      <p class="text-gray-600">None of these products is a growth-hormone medicine, and this category is not intended for clinical investigation, endocrine therapy, athletic use or veterinary application. A laboratory that needs a recombinant protein supported by a drug master file, or material released against a pharmacopoeial monograph, should not source here. The catalog supports receptor-level and analytical research; it does not support anything that requires a prescriber, a clinical protocol or a regulatory submission.</p>
+    <h2 class="text-center mb-8">What a Quote Must Contain</h2>
+    <div class="card p-6 max-w-3xl mx-auto">
+      <p class="text-gray-600">A quote is a specification with a price attached. If it cannot answer the eight questions below, it is a price list, not an offer.</p>
+      <ul class="mt-4 space-y-3 text-sm text-gray-600 list-disc pl-5">
+        <li><span class="font-medium text-primary">Identity</span> — sequence, CAS, molecular weight and the exact form: DAC or no DAC, PEGylated or not, recombinant or synthetic.</li>
+        <li><span class="font-medium text-primary">Purity method</span> — column, gradient, wavelength, integration method and the chromatogram itself, not only the area percent.</li>
+        <li><span class="font-medium text-primary">Mass spectrum</span> — annotated, with the expected mass and the observed charge states or deconvoluted mass.</li>
+        <li><span class="font-medium text-primary">Peptide content and salt form</span> — acetate or TFA, residual counter-ion if measured, and the fill weight per vial.</li>
+        <li><span class="font-medium text-primary">Batch number</span> — the same number on the certificate, the vial label and the shipping document.</li>
+        <li><span class="font-medium text-primary">Retest date</span> — printed, with the storage condition it assumes, and falling outside the study window.</li>
+        <li><span class="font-medium text-primary">Recombinant panel</span> — expression system, host-cell protein and aggregate data for HGH and IGF-1 LR3.</li>
+        <li><span class="font-medium text-primary">Blend documentation</span> — per-component identity and ratio assay, not one certificate for the mixture.</li>
+      </ul>
+      <p class="mt-4 text-sm text-gray-500">Common red flags: one certificate for two CJC forms, a PEG-MGF certificate without a PEG load distribution, and an HGH quote in IU without a mg equivalent. The <a href="/blog/supplier-due-diligence-questionnaire/" class="text-accent-dark underline">supplier due-diligence questionnaire</a> turns this list into questions you can send before the quote.</p>
     </div>
+    <div class="card p-6 max-w-3xl mx-auto mt-6 bg-gradient-to-br from-amber-50 to-white border-amber-200">
+      <h3 class="font-bold text-primary mb-2">Where this category does not fit</h3>
+      <p class="text-gray-600 text-sm">This catalog is not a source of GMP-grade or pharmacopoeial material, and it is not intended for clinical supply, compounding, human use or veterinary use. A laboratory that needs a regulatory dossier, validated sterility or release against a monograph should use a manufacturer qualified for that work. In vitro receptor work, method development and analytical reference work are the intended applications; anything that requires a marketing authorisation sits outside this category.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container-narrow mx-auto px-4">
+    <h2 class="text-center mb-8">The Author's Take</h2>
+    <div class="card p-6 max-w-3xl mx-auto space-y-5">
+      <div>
+        <h3 class="font-bold text-primary mb-2">Position</h3>
+        <p class="text-gray-600">Buy the node, not the blend. Most GH-axis programmes should start with one GHRH-receptor tool and one ghrelin-receptor tool, then add the IGF-1 branch only when the readout actually resolves it. A six-kit order that matches four interpretable arms beats a nine-kit order that produces one ambiguous result.</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-primary mb-2">Reasoning</h3>
+        <p class="text-gray-600">A blend combines two axis inputs at a ratio chosen by the fill line, which removes the buyer's ability to vary one input and attribute the response. Separate vials cost more per gram and less per answer. The same logic applies to documentation: a certificate that distinguishes the DAC form from the no-DAC form is worth a higher unit price, because the alternative is a repeat study. Buyers who optimize for the lowest price per vial often pay again in animals and assays.</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-primary mb-2">Disclosure</h3>
+        <p class="text-gray-600">PeptideSourceHub sells every SKU discussed on this page, so we benefit when a buyer expands a panel. The selection logic above is written to be usable against any supplier's quote, including ours. It favors fewer, better-documented SKUs over a larger order, which is not the advice that maximizes a catalog's short-term revenue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-surface">
+  <div class="container-narrow mx-auto px-4">
+    <h2 class="text-center mb-10">FAQ</h2>
+    <div class="space-y-3 max-w-3xl mx-auto">
+      <details class="card group cursor-pointer"><summary class="font-semibold text-primary hover:text-accent">What is the difference between CJC-1295 with DAC and without DAC?</summary><p class="mt-3 text-gray-600 text-sm">Both share a tetrasubstituted GHRH(1–29) backbone. The DAC form carries a maleimidopropionyl linker on the C-terminal lysine, which binds serum albumin covalently and extends exposure to days. The no-DAC form ends at the same lysine without the linker, so exposure is measured in minutes. The receptor is the same; the residence time is not.</p></details>
+      <details class="card group cursor-pointer"><summary class="font-semibold text-primary hover:text-accent">What distinguishes ipamorelin from GHRP-2 and GHRP-6?</summary><p class="mt-3 text-gray-600 text-sm">Selectivity. Published comparative work in swine describes ipamorelin as a potent GH secretagogue with a narrower profile than GHRP-6, which also raises ACTH and cortisol in the same model. GHRP-2 is the more potent ghrelin-receptor agonist of the three. The right choice depends on whether the study measures GH alone or also measures adrenal and appetite endpoints.</p></details>
+      <details class="card group cursor-pointer"><summary class="font-semibold text-primary hover:text-accent">Is HGH the same as a growth hormone secretagogue?</summary><p class="mt-3 text-gray-600 text-sm">No. HGH is recombinant 191-amino-acid somatropin; it acts directly on the GH receptor and bypasses the pituitary. A secretagogue asks the pituitary to release endogenous GH. The two produce different exposure patterns and different negative-feedback behaviour, so they are not interchangeable in a study design.</p></details>
+      <details class="card group cursor-pointer"><summary class="font-semibold text-primary hover:text-accent">How do IGF-1 LR3 and PEG-MGF differ?</summary><p class="mt-3 text-gray-600 text-sm">IGF-1 LR3 is an 83-amino-acid recombinant analogue with reduced IGF-binding-protein affinity; it acts through the IGF-1 receptor. MGF is the IGF-1Ec splice variant with a 24-amino-acid E-domain insert, and PEG-MGF carries a PEG moiety that raises its mass to about 11,500 Da. One is a systemic IGF-1R tool; the other is a local splice-variant reagent.</p></details>
+      <details class="card group cursor-pointer"><summary class="font-semibold text-primary hover:text-accent">Can these peptides be used in humans or animals?</summary><p class="mt-3 text-gray-600 text-sm">No. Every SKU on this page is supplied for laboratory research only. It is not for human or veterinary use, diagnosis, treatment or compounding. The catalog does not support clinical supply, and nothing here should be represented as a medicine.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="container-narrow mx-auto px-4">
+    <h2 class="text-center mb-6">Sources</h2>
+    <ol class="max-w-3xl mx-auto space-y-3 text-sm text-gray-600 list-decimal pl-5">
+      <li>Jetté L, Lazure C, Guay S, et al. <a href="https://doi.org/10.1210/en.2004-1286" class="text-accent-dark underline" target="_blank" rel="noopener">Human growth hormone-releasing factor (hGRF)1-29-albumin bioconjugates activate the GRF receptor on the anterior pituitary in rats: identification of CJC-1295 as a long-lasting GRF analog</a>. Endocrinology 146(7):3052–3058, 2005.</li>
+      <li>Raun K, Hansen BS, Johansen NL, et al. <a href="https://doi.org/10.1530/eje.0.1390552" class="text-accent-dark underline" target="_blank" rel="noopener">Ipamorelin, the first selective growth hormone secretagogue</a>. European Journal of Endocrinology 139(5):552–561, 1998.</li>
+      <li>Howard AD, Feighner SD, Cully DF, et al. <a href="https://doi.org/10.1126/science.273.5277.974" class="text-accent-dark underline" target="_blank" rel="noopener">A receptor in pituitary and hypothalamus that functions in growth hormone release</a>. Science 273(5277):974–977, 1996.</li>
+      <li>Kojima M, Hosoda H, Date Y, et al. <a href="https://doi.org/10.1038/45230" class="text-accent-dark underline" target="_blank" rel="noopener">Ghrelin is a growth-hormone-releasing acylated peptide from stomach</a>. Nature 402:656–660, 1999.</li>
+      <li>Bowers CY, Momany FA, Reynolds GA, Hong A. <a href="https://doi.org/10.1210/endo-114-5-1537" class="text-accent-dark underline" target="_blank" rel="noopener">On the in vitro and in vivo activity of a new synthetic hexapeptide that acts on the pituitary to specifically release growth hormone</a>. Endocrinology 114(5):1537–1545, 1984.</li>
+      <li>Yang SY, Goldspink G. <a href="https://doi.org/10.1016/S0014-5793(02)02918-6" class="text-accent-dark underline" target="_blank" rel="noopener">Different roles of the IGF-I Ec peptide (MGF) and mature IGF-I in myoblast proliferation and differentiation</a>. FEBS Letters 522(1–3):156–160, 2002.</li>
+      <li>Falutz J, Allas S, Blot K, et al. <a href="https://doi.org/10.1056/NEJMoa072375" class="text-accent-dark underline" target="_blank" rel="noopener">Metabolic effects of a growth hormone-releasing factor in patients with HIV</a>. New England Journal of Medicine 357(23):2359–2370, 2007.</li>
+      <li>International Council for Harmonisation. <a href="https://www.ich.org/page/quality-guidelines" class="text-accent-dark underline" target="_blank" rel="noopener">Q2(R2) Validation of Analytical Procedures</a>. ICH Harmonised Guideline, 2023.</li>
+    </ol>
   </div>
 </section>
 
 <section class="section bg-primary py-16 text-center">
   <div class="container-wide mx-auto px-4">
-    <h2 class="text-white text-3xl mb-4">Ready to Source GH Peptides?</h2>
-    <p class="text-gray-300 max-w-xl mx-auto mb-8">Bulk pricing on all six GH secretagogue peptides. COA with every order.</p>
+    <p class="text-white text-3xl mb-4">Source the GH Axis With Its Paperwork</p>
+    <p class="text-gray-300 max-w-xl mx-auto mb-8">Ten SKUs, batch-specific COA, HPLC and MS data with every order. Quote requests answered with the documentation list attached.</p>
     <div class="flex justify-center gap-4 flex-wrap">
       <a href="/contact/" class="btn-primary text-lg group">Request Wholesale Quote <svg class="w-4 h-4 inline transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
+      <a href="/products/compare/" class="btn-outline text-white border-white/40 hover:bg-white/10 text-lg">Compare the GH-Axis Pairs →</a>
     </div>
   </div>
 </section>
